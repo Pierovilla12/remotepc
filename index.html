@@ -645,6 +645,10 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
               <button class="btn sec chico" id="bActuBuscar">Buscar ahora</button>
               <button class="btn chico oculto" id="bActuAhora">Actualizar ahora</button>
             </div>
+            <div class="interruptor oculto" id="filaAlEncender" style="margin:8px 0 0">
+              <div><b>Abrir al encender la PC</b><small>Cuando la PC se reinicia o se enciende, RemotoPC se abre solo al entrar a tu usuario de Windows y queda listo para que te conectes.</small></div>
+              <span class="sw" id="swAlEncender"></span>
+            </div>
             <div class="interruptor" id="filaActuSola" style="border-bottom:0;margin:8px 0 0;padding-bottom:0">
               <div><b>Actualizar sola</b><small>Cuando sale una versión nueva, se instala sola en un momento en que nadie está conectado y se vuelve a abrir en segundos. Tu código, contraseña y PCs se mantienen.</small></div>
               <span class="sw" id="swActuSola"></span>
@@ -2504,6 +2508,8 @@ function dibujarHost(e){
   })[au.estado] || "Revisa al abrir y cada 6 horas";
   $("bActuAhora").classList.toggle("oculto", au.estado !== "lista");
   $("swActuSola").classList.toggle("on", !!e.actualizarSola);
+  $("filaAlEncender").classList.toggle("oculto", e.alEncender === undefined);
+  $("swAlEncender").classList.toggle("on", !!e.alEncender);
 
   // Actividad
   const act = e.actividad || [];
@@ -2623,6 +2629,7 @@ $("bAyuQuitar").onclick = () => accionHost({accion: "ayudante_quitar"});
 $("bActuBuscar").onclick = () => { accionHost({accion: "buscarActualizacion"}); toast("Buscando versiones nuevas…"); };
 $("bActuAhora").onclick = () => { accionHost({accion: "actualizarAhora"}); toast("Instalando: RemotoPC se vuelve a abrir en unos segundos"); };
 $("filaActuSola").onclick = () => est && accionHost({accion: "actualizarSola", valor: !est.actualizarSola});
+$("filaAlEncender").onclick = () => est && accionHost({accion: "alEncender", valor: !est.alEncender});
 $("filaUAC").onclick = () => { if(!est) return; toast("Acepta el aviso de Windows (Sí)"); accionHost({accion: "uac", valor: !est.uacNormal}); };
 $("hDesconectar").onclick = () => accionHost({accion: "desconectar"});
 $("mAceptar").onclick = () => { accionHost({accion: "responder", id: pendienteID, aceptar: true, recordar: $("mRecordar").checked}); $("modalSolicitud").classList.add("oculto"); };
