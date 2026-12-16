@@ -478,6 +478,48 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
     background:rgba(231,169,59,.14);border:1px solid rgba(231,169,59,.5);color:#f6d58e;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;backdrop-filter:blur(6px);z-index:2}
   #celAviso button{background:none;border:0;color:inherit;font-size:15px;cursor:pointer}
   #celMsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--texto);background:rgba(5,7,10,.75);font-size:14px;padding:20px}
+
+  /* Esta PC ordenada */
+  .colus2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grupo-tit{font-size:14.5px;font-weight:700;color:var(--texto);margin:2px 2px 10px}
+  .grupo-tit small{display:block;font-weight:400;font-size:12px;color:var(--suave);margin-top:2px}
+  .guia-rapida .cual{display:grid;gap:8px;margin:4px 0 12px}
+  .guia-rapida .cual div{padding:9px 11px;border-radius:11px;background:var(--panel2);border:1px solid var(--borde)}
+  .guia-rapida .cual>div>b{display:block;font-size:13px} .guia-rapida .cual small b{display:inline;color:var(--texto);font-size:inherit}
+  .guia-rapida .cual small{color:var(--suave);font-size:12px;line-height:1.45}
+  details.avanzado{margin:14px 0 0;border:1px solid var(--borde);border-radius:16px;background:var(--panel);padding:13px 16px}
+  details.avanzado>summary{cursor:pointer;font-weight:700;font-size:14px}
+  details.avanzado>summary small{font-weight:400;color:var(--suave);font-size:12px;margin-left:6px}
+  details.avanzado[open]>summary{margin-bottom:14px}
+  details.avanzado .colus .tarjeta{margin-bottom:0}
+  /* Guía con pestañas */
+  .guia{max-width:760px !important}
+  .guia-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+  .guia-tabs button{border:1px solid var(--borde2);background:var(--panel2);color:var(--texto);border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer}
+  .guia-tabs button.sel{background:#4c8dff;border-color:#4c8dff;color:#fff;font-weight:700}
+  .guia-pane{display:none;max-height:min(56vh,520px);overflow-y:auto;padding-right:4px}
+  .guia-pane.sel{display:block}
+  .guia-pane p{color:var(--suave);font-size:13px;line-height:1.6;margin:8px 0}
+  .gpasos{list-style:none;padding:0;margin:10px 0;counter-reset:g}
+  .gpasos li{counter-increment:g;position:relative;padding:10px 12px 10px 46px;margin-bottom:8px;border-radius:12px;background:var(--panel2);border:1px solid var(--borde);font-size:13px;line-height:1.55}
+  .gpasos li::before{content:counter(g);position:absolute;left:12px;top:10px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#2dd4bf,#4c8dff);color:#04131a;font-weight:800;display:grid;place-items:center;font-size:12.5px}
+  .gnota{padding:10px 12px;border-radius:12px;background:rgba(76,141,255,.08);border:1px solid rgba(76,141,255,.3);font-size:12.5px;line-height:1.55;margin:8px 0}
+  .gprob{display:grid;gap:8px}
+  .gprob div{padding:10px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--borde);font-size:12.8px;line-height:1.5}
+  .gprob>div>b:first-child{display:block;margin-bottom:2px}
+  @media (max-width:600px){.guia-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.guia-tabs button{flex:none}}
+  .gdist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+  .gdist button{text-align:left;border:1px solid var(--borde);background:var(--panel2);color:var(--texto);border-radius:12px;padding:11px 12px;cursor:pointer;font:inherit}
+  .gdist button b{display:block;font-size:13.5px}
+  .gdist button small{color:var(--suave);font-size:12px}
+  .gdist button:hover{border-color:#4c8dff}
+  /* Asistente del celular por pasos */
+  .cel-prog{display:flex;gap:6px;margin:4px 0 14px}
+  .cel-prog i{flex:1;height:5px;border-radius:9px;background:var(--panel2)}
+  .cel-prog i.ya{background:linear-gradient(90deg,#2dd4bf,#4c8dff)}
+  .cel-paso-tit{font-size:15px;font-weight:700;margin:0 0 4px}
+  .cel-paso-sub{color:var(--suave);font-size:12.5px;margin:0 0 10px}
+  .cel-nav{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
 </style>
 </head>
 <body>
@@ -502,7 +544,7 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
         <button data-tab="esta"><span class="punto" id="tabPunto"></span>Esta PC</button>
       </div>
       <div style="flex:1" id="espaciador"></div>
-      <button class="btn sec icono redondo" id="btnAyuda" title="¿Cómo se usa?" style="margin-right:8px">?</button>
+      <button class="btn sec chico" id="btnAyuda" title="Cómo se usa y cómo conectar" style="margin-right:8px">📖 Guía</button>
       <button class="btn" id="btnNueva">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Agregar PC</button>
     </header>
@@ -551,10 +593,11 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
         </div>
       </section>
 
-      <div class="colus">
+      <div class="colus colus2">
         <div class="col hOn">
+          <div class="grupo-tit">🌎 Desde otra casa, otro país o con datos <small>con el código y la contraseña</small></div>
           <section class="tarjeta" id="tInternet">
-            <div class="titulo">Desde cualquier lugar · código de internet</div>
+            <div class="titulo">Código de internet</div>
             <div class="dir-principal">
               <div class="codigo-grande" id="codigoHost">— — —</div>
               <button class="btn sec icono" id="copiarCodigo" title="Copiar código">
@@ -594,8 +637,9 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
           </section>
         </div>
         <div class="col hOn">
+          <div class="grupo-tit">🏠 Desde la misma casa <small>mismo WiFi o cable: va directo</small></div>
           <section class="tarjeta">
-            <div class="titulo">En la misma red (WiFi o cable) · más directo</div>
+            <div class="titulo">Dirección en tu red · la más directa</div>
             <div class="dir-principal">
               <div class="ip" id="dirPrincipal">—</div>
               <button class="btn sec icono" id="copiarDir" title="Copiar">
@@ -608,7 +652,55 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
                 <div><small>Escanéalo con la cámara (conectado al mismo WiFi) y se abre RemotoPC en el navegador, sin pasar por internet. Solo te pedirá la contraseña.</small></div>
               </div></details>
           </section>
-          <section class="tarjeta" id="tRelevo">
+          <section class="tarjeta guia-rapida">
+            <div class="titulo">¿Cuál uso?</div>
+            <div class="cual">
+              <div><b>🏠 Misma casa</b><small>Laptop o celular en el mismo WiFi: usa la <b>dirección</b> (más rápida).</small></div>
+              <div><b>🌎 Otra casa o país</b><small>Usa el <b>código</b> de internet. Sin abrir puertos ni VPN.</small></div>
+              <div><b>📱 Celular</b><small>Escanea el <b>QR</b> o usa la app Android. Con WiFi o datos.</small></div>
+            </div>
+            <button class="btn sec chico" id="bGuiaEsta">📖 Ver la guía paso a paso</button>
+          </section>
+        </div>
+      </div>
+      <div class="grupo-tit" style="margin-top:6px">⚙ Ajustes</div>
+      <section class="tarjeta" id="tActualizar">
+            <div class="titulo">Versión y arranque</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <div style="flex:1;min-width:200px"><b id="actuVersion">Versión</b><small id="actuTxt" style="display:block;color:var(--suave)"></small></div>
+              <button class="btn sec chico" id="bActuBuscar">Buscar ahora</button>
+              <button class="btn chico oculto" id="bActuAhora">Actualizar ahora</button>
+            </div>
+            <div class="interruptor oculto" id="filaAlEncender" style="margin:8px 0 0">
+              <div><b>Abrir al encender la PC</b><small>Cuando la PC se reinicia o se enciende, RemotoPC se abre solo al entrar a tu usuario de Windows y queda listo para que te conectes.</small></div>
+              <span class="sw" id="swAlEncender"></span>
+            </div>
+            <div class="interruptor" id="filaActuSola" style="border-bottom:0;margin:8px 0 0;padding-bottom:0">
+              <div><b>Actualizar sola</b><small>Cuando sale una versión nueva, se instala sola en un momento en que nadie está conectado y se vuelve a abrir en segundos. Tu código, contraseña y PCs se mantienen.</small></div>
+              <span class="sw" id="swActuSola"></span>
+            </div>
+          </section>
+      <details class="avanzado" id="detAvanzado"><summary>🛠 Avanzado <small>control total, relevo para redes difíciles y actividad</small></summary>
+        <div class="colus">
+          <div class="col"><section class="tarjeta">
+            <div class="titulo">Control total · apps de administrador</div>
+            <div style="color:var(--suave);font-size:12.5px;margin:-2px 0 10px">¿Un aviso de “¿Permitir que esta app haga cambios?” o una app de administrador te deja atascado desde la laptop? El ayudante puede presionar esos botones a distancia.</div>
+            <div class="interruptor" style="cursor:default">
+              <div><b>Ayudante de control total</b><small id="ayuTxt">…</small></div>
+              <button class="btn chico" id="bAyuInstalar">Instalar</button>
+              <span class="pill ok oculto" id="ayuOk">Activo</span>
+            </div>
+            <div class="errorbox oculto" id="ayuError" style="margin:0 0 10px"></div>
+            <div class="interruptor" id="filaUAC" style="border-bottom:0;margin-bottom:0;padding-bottom:4px">
+              <div><b>Avisos de permiso visibles a distancia</b><small>El aviso sale en la pantalla normal (no en la protegida), así lo ves y lo aceptas desde la laptop. El ayudante lo activa solo.</small></div>
+              <span class="sw" id="swUAC"></span>
+            </div>
+            <details style="margin-top:6px"><summary>¿Qué instala?</summary>
+              <div style="color:var(--suave);font-size:12px;line-height:1.55;margin-top:6px">Un programa pequeño en <b>Archivos de programa\RemotoPC</b> con el permiso “uiAccess” de Windows (el mismo del teclado en pantalla). Windows exige que esté firmado, así que se crea un certificado <b>solo para esta PC</b> (su clave no se puede exportar). Con “Quitar” se borran el programa y el certificado.
+                <div style="margin-top:8px"><button class="btn peligro chico oculto" id="bAyuQuitar">Quitar ayudante</button></div></div>
+            </details>
+          </section></div>
+          <div class="col"><section class="tarjeta" id="tRelevo">
             <div class="titulo">Relevo para redes difíciles · gratis</div>
             <div class="inet-estado" style="margin-top:0"><i id="relPunto"></i><span id="relTexto">…</span></div>
             <div class="oculto" id="relUso" style="margin-top:8px">
@@ -653,44 +745,8 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
                 <button class="btn sec chico oculto" id="relQuitar">Quitar relevo</button>
               </div>
             </details>
-          </section>
-        </div>
-        <div class="col col3">
-          <section class="tarjeta hOn">
-            <div class="titulo">Control total · apps de administrador</div>
-            <div style="color:var(--suave);font-size:12.5px;margin:-2px 0 10px">¿Un aviso de “¿Permitir que esta app haga cambios?” o una app de administrador te deja atascado desde la laptop? El ayudante puede presionar esos botones a distancia.</div>
-            <div class="interruptor" style="cursor:default">
-              <div><b>Ayudante de control total</b><small id="ayuTxt">…</small></div>
-              <button class="btn chico" id="bAyuInstalar">Instalar</button>
-              <span class="pill ok oculto" id="ayuOk">Activo</span>
-            </div>
-            <div class="errorbox oculto" id="ayuError" style="margin:0 0 10px"></div>
-            <div class="interruptor" id="filaUAC" style="border-bottom:0;margin-bottom:0;padding-bottom:4px">
-              <div><b>Avisos de permiso visibles a distancia</b><small>El aviso sale en la pantalla normal (no en la protegida), así lo ves y lo aceptas desde la laptop. El ayudante lo activa solo.</small></div>
-              <span class="sw" id="swUAC"></span>
-            </div>
-            <details style="margin-top:6px"><summary>¿Qué instala?</summary>
-              <div style="color:var(--suave);font-size:12px;line-height:1.55;margin-top:6px">Un programa pequeño en <b>Archivos de programa\RemotoPC</b> con el permiso “uiAccess” de Windows (el mismo del teclado en pantalla). Windows exige que esté firmado, así que se crea un certificado <b>solo para esta PC</b> (su clave no se puede exportar). Con “Quitar” se borran el programa y el certificado.
-                <div style="margin-top:8px"><button class="btn peligro chico oculto" id="bAyuQuitar">Quitar ayudante</button></div></div>
-            </details>
-          </section>
-          <section class="tarjeta" id="tActualizar">
-            <h3 style="margin:0 0 6px">Actualizaciones</h3>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <div style="flex:1;min-width:200px"><b id="actuVersion">Versión</b><small id="actuTxt" style="display:block;color:var(--suave)"></small></div>
-              <button class="btn sec chico" id="bActuBuscar">Buscar ahora</button>
-              <button class="btn chico oculto" id="bActuAhora">Actualizar ahora</button>
-            </div>
-            <div class="interruptor oculto" id="filaAlEncender" style="margin:8px 0 0">
-              <div><b>Abrir al encender la PC</b><small>Cuando la PC se reinicia o se enciende, RemotoPC se abre solo al entrar a tu usuario de Windows y queda listo para que te conectes.</small></div>
-              <span class="sw" id="swAlEncender"></span>
-            </div>
-            <div class="interruptor" id="filaActuSola" style="border-bottom:0;margin:8px 0 0;padding-bottom:0">
-              <div><b>Actualizar sola</b><small>Cuando sale una versión nueva, se instala sola en un momento en que nadie está conectado y se vuelve a abrir en segundos. Tu código, contraseña y PCs se mantienen.</small></div>
-              <span class="sw" id="swActuSola"></span>
-            </div>
-          </section>
-          <section class="tarjeta" id="tActividad">
+          </section></div>
+          <div class="col"><section class="tarjeta" id="tActividad">
             <details id="detActividad" style="margin:0"><summary style="margin:0">Actividad (para encontrar fallas)</summary><div class="log" id="log"></div>
               <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
                 <button class="btn sec chico" id="bReprobar">Volver a probar las formas de captura</button>
@@ -701,9 +757,9 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
                 <select id="selCaptura" style="width:100%;padding:9px 10px;border-radius:10px;background:var(--panel2);color:inherit;border:1px solid var(--borde2)"></select>
                 <small style="color:var(--tenue)">Se usa desde la próxima conexión. Para AMD suele ir mejor “copia rápida”.</small>
               </div></details>
-          </section>
+          </section></div>
         </div>
-      </div>
+      </details>
     </div>
 
     <div id="modoWeb" class="oculto">
@@ -831,33 +887,106 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
 <!-- Guía de uso -->
 <div class="fondo-modal oculto" id="modalGuia">
   <div class="modal guia">
-    <div style="display:flex;gap:14px;align-items:center;margin-bottom:6px">
-      <div class="flota" style="width:56px;height:56px;flex:none" id="guiaMascota"></div>
-      <div><h3 style="margin:0">¿Cómo se usa RemotoPC?</h3><div style="color:var(--suave);font-size:13px">El mismo programa va en todas tus PCs.</div></div>
+    <div style="display:flex;gap:14px;align-items:center">
+      <div class="flota" style="width:52px;height:52px;flex:none" id="guiaMascota"></div>
+      <div><h3 style="margin:0">Guía de RemotoPC</h3><div style="color:var(--suave);font-size:13px">El mismo programa va en todas tus PCs. Elige cómo te vas a conectar.</div></div>
     </div>
-    <h4>En 3 pasos</h4>
-    <div class="pasos" style="margin:0">
-      <div class="paso"><div class="num" style="background:#5eead4">1</div><b>En la PC a controlar</b><small>Pestaña <b>Esta PC</b> → enciende <b>Compartir</b>.</small></div>
-      <div class="paso"><div class="num" style="background:#a78bfa">2</div><b>En tu laptop</b><small><b>Mis PCs</b> → <b>Agregar PC</b> con la dirección y contraseña.</small></div>
-      <div class="paso"><div class="num" style="background:#f0abfc">3</div><b>¡Conecta!</b><small>Con la contraseña entras al instante.</small></div>
+    <div class="guia-tabs" id="guiaTabs">
+      <button data-g="empezar" class="sel">🚀 Empezar</button>
+      <button data-g="casa">🏠 Misma casa</button>
+      <button data-g="lejos">🌎 Otra casa o país</button>
+      <button data-g="cel">📱 Desde el celular</button>
+      <button data-g="manejarcel">🎮 Manejar tu celular</button>
+      <button data-g="atajos">⌨ Atajos</button>
+      <button data-g="problemas">🛟 Problemas</button>
     </div>
-    <h4>Atajos mientras estás conectado</h4>
-    <div class="atajos">
-      <div class="atajo"><span>Pantalla completa</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>F</kbd></span></div>
-      <div class="atajo"><span>Modo juego</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>G</kbd></span></div>
-      <div class="atajo"><span>Desconectar</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Q</kbd></span></div>
-      <div class="atajo"><span>Diagnóstico</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>D</kbd></span></div>
-      <div class="atajo"><span>Silenciar</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>M</kbd></span></div>
+
+    <div class="guia-pane sel" data-g="empezar">
+      <p>RemotoPC tiene dos pestañas: <b>Esta PC</b> (para dejar que te manejen esta computadora) y <b>Mis PCs</b> (para manejar otras PCs y tu celular).</p>
+      <ol class="gpasos">
+        <li><b>En la PC que quieres manejar:</b> pestaña <b>Esta PC</b> → enciende <b>Compartir</b> (arriba a la derecha).</li>
+        <li><b>Mira dónde estás</b> y copia los datos que correspondan (abajo).</li>
+        <li><b>En tu laptop:</b> <b>Mis PCs</b> → <b>Agregar PC</b> → pega los datos → <b>Conectar</b>.</li>
+      </ol>
+      <div class="gdist">
+        <button data-ir="casa"><b>🏠 En la misma casa</b><small>Mismo WiFi o cable: usa la dirección (192.168…)</small></button>
+        <button data-ir="lejos"><b>🌎 Otra casa u otro país</b><small>Usa el código de 9 números</small></button>
+        <button data-ir="cel"><b>📱 Desde el celular</b><small>QR o app Android, también para jugar</small></button>
+        <button data-ir="manejarcel"><b>🎮 Manejar tu celular</b><small>Ver y tocar tu Android desde la PC</small></button>
+      </div>
     </div>
-    <h4>Consejos</h4>
-    <ul class="tips">
-      <li>La <b>burbuja</b> con la carita abre el menú (teclas especiales, calidad, reconectar). Arrástrala a donde no estorbe.</li>
-      <li>Conectado, <b>todas las teclas</b> van a la otra PC (Windows, Alt+Tab…).</li>
-      <li>Para jugar: <b>cable de red</b> y calidad <b>Alta</b>. Por WiFi, <b>Equilibrado</b>.</li>
-      <li><b>Copiar y pegar</b> funciona entre las dos PCs (texto e imágenes). Para pasar archivos, <b>arrástralos</b> sobre la pantalla de la PC (se guardan en su Escritorio). Si copias archivos en la PC, aparece un botón para <b>traerlos</b>.</li>
-      <li>Desde el celular: escanea el <b>QR</b> que aparece en <b>Esta PC</b>.</li>
-      <li>¿Un aviso de permiso o una app de administrador te deja atascado? En la otra PC: <b>Esta PC → Control total → Instalar</b>.</li>
-    </ul>
+
+    <div class="guia-pane" data-g="casa">
+      <p>Si la laptop (o el celular) y la PC están en <b>la misma casa</b>, en el mismo WiFi o router, la conexión va directa: es la más rápida.</p>
+      <ol class="gpasos">
+        <li>En la PC: <b>Esta PC</b> → <b>Compartir</b> encendido.</li>
+        <li>Copia la <b>Dirección en tu red</b> (por ejemplo <b>192.168.18.28:8787</b>) y la <b>Contraseña</b>.</li>
+        <li>En la laptop: <b>Mis PCs</b> → <b>Agregar PC</b> → pega la dirección en <b>Dirección en tu red</b> y la contraseña → <b>Guardar</b> → <b>Conectar</b>.</li>
+      </ol>
+      <div class="gnota">💡 Para jugar: la PC con <b>cable de red</b> y la calidad <b>Alta</b> o <b>Fluido</b>. Por WiFi, <b>Equilibrado</b>.</div>
+    </div>
+
+    <div class="guia-pane" data-g="lejos">
+      <p>Desde <b>otra casa, otra ciudad u otro país</b>, o con los <b>datos del celular</b>, se usa el <b>código de internet</b>. No hay que abrir puertos ni usar VPN.</p>
+      <ol class="gpasos">
+        <li>En la PC: <b>Esta PC</b> → <b>Compartir</b> encendido y <b>Permitir conexiones por internet</b> encendido.</li>
+        <li>Copia el <b>Código de internet</b> (9 números, por ejemplo 835 477 174) y la <b>Contraseña</b>.</li>
+        <li>En la otra laptop (con RemotoPC instalado): <b>Mis PCs</b> → <b>Agregar PC</b> → pega el código y la contraseña → <b>Conectar</b>.</li>
+      </ol>
+      <div class="gnota">🛰 Si se queda en «Abriendo camino…», activa el <b>relevo</b> en la PC: <b>Esta PC → Avanzado → Relevo</b> (Cloudflare, gratis). El video pasa por un servidor solo cuando no hay camino directo.</div>
+      <div class="gnota">🐢 Desde muy lejos (por ejemplo otra ciudad con otra compañía de internet) el ping sube. Si se traba, baja la calidad a <b>Equilibrado</b> o <b>Ahorro</b> en la burbuja.</div>
+    </div>
+
+    <div class="guia-pane" data-g="cel">
+      <p>Para manejar la PC desde el celular hay dos formas:</p>
+      <ol class="gpasos">
+        <li><b>Rápida:</b> escanea el <b>QR</b> de <b>Esta PC</b> con la cámara. Se abre RemotoPC web con la PC ya agregada: solo pones la contraseña. Funciona con WiFi o con datos.</li>
+        <li><b>App Android (sin límites, recomendada):</b> en el celular, abre <b>github.com/Pierovilla12/remotepc/releases</b>, baja <b>RemotoPC-android.apk</b> e instálalo. Agrega tu PC con el código y la contraseña.</li>
+        <li>Conectado: toca la <b>burbuja</b> para el menú. <b>🎮 Modo mando</b> pone botones en pantalla para jugar (teclas o mando Xbox). En la burbuja cambias la <b>velocidad de la cámara</b> y con <b>✎ Mover botones</b> los acomodas.</li>
+      </ol>
+      <div class="gnota">🎮 «Mando Xbox» hace que la PC vea un mando de verdad. La primera vez pide instalar un controlador (ViGEmBus) y el aviso se acepta <b>en la PC</b>.</div>
+    </div>
+
+    <div class="guia-pane" data-g="manejarcel">
+      <p>Desde la PC puedes ver y manejar tu <b>celular Android</b> con el mouse y el teclado, con sonido y muy poco retraso (también para jugar). No se instala nada en el celular.</p>
+      <ol class="gpasos">
+        <li>En el celular (una sola vez): <b>Ajustes → Acerca del teléfono</b> → toca <b>7 veces</b> «Versión del SO» (Xiaomi/POCO: «Versión de HyperOS»).</li>
+        <li><b>Opciones de desarrollador</b>: activa <b>Depuración inalámbrica</b>. En Xiaomi/POCO/Redmi también <b>Depuración USB (ajustes de seguridad)</b> y <b>reinicia</b> el celular.</li>
+        <li>En la PC: <b>Mis PCs → 📱 Celulares → Agregar celular</b> y sigue los 3 pasos (vincular con el código de 6 dígitos y conectar).</li>
+        <li><b>Ver y manejar</b>: clic = toque, arrastrar = deslizar, clic derecho = Atrás, rueda = desplazar, el teclado escribe. Arriba eliges calidad y hasta <b>120 FPS</b>.</li>
+      </ol>
+      <div class="gnota">📶 El celular y la PC deben estar en la <b>misma casa</b> (mismo WiFi/router). Después de reiniciar el celular, vuelve a encender <b>Depuración inalámbrica</b>.</div>
+    </div>
+
+    <div class="guia-pane" data-g="atajos">
+      <p>Mientras estás conectado a otra PC:</p>
+      <div class="atajos">
+        <div class="atajo"><span>Pantalla completa</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>F</kbd></span></div>
+        <div class="atajo"><span>Modo juego</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>G</kbd></span></div>
+        <div class="atajo"><span>Desconectar</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Q</kbd></span></div>
+        <div class="atajo"><span>Diagnóstico</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>D</kbd></span></div>
+        <div class="atajo"><span>Silenciar</span><span><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Shift</kbd><kbd>M</kbd></span></div>
+        <div class="atajo"><span>Celular: pantalla completa</span><span><kbd>F11</kbd></span></div>
+      </div>
+      <ul class="tips" style="margin-top:12px">
+        <li>La <b>burbuja</b> con la carita abre el menú (teclas especiales, calidad, reconectar). Arrástrala a donde no estorbe.</li>
+        <li><b>Copiar y pegar</b> funciona entre las dos PCs. Para pasar archivos, <b>arrástralos</b> sobre la pantalla de la otra PC.</li>
+        <li>Conectado, <b>todas las teclas</b> van a la otra PC (Windows, Alt+Tab…).</li>
+      </ul>
+    </div>
+
+    <div class="guia-pane" data-g="problemas">
+      <div class="gprob">
+        <div><b>Se queda en «Abriendo camino…»</b>Activa el relevo en la PC: <b>Esta PC → Avanzado → Relevo</b>. Revisa que «Permitir conexiones por internet» esté encendido.</div>
+        <div><b>La imagen se traba o se congela</b>Baja la calidad en la burbuja (Equilibrado o Ahorro). Si puedes, usa cable en la PC. En el celular, la app ya ajusta sola los FPS.</div>
+        <div><b>Un aviso «¿Permitir cambios?» me deja atascado</b>En la PC: <b>Esta PC → Avanzado → Control total → Instalar</b> (una vez).</div>
+        <div><b>Se reinició la PC y no puedo entrar</b>RemotoPC se abre solo al encender (Ajustes). Si Windows pide contraseña al iniciar, activa el inicio de sesión automático con <b>netplwiz</b>.</div>
+        <div><b>El celular no aparece al agregarlo</b>Usa «Escríbelo a mano». Si el Firewall pregunta por <b>adb</b>, permítelo.</div>
+        <div><b>Veo el celular pero no puedo tocar (Xiaomi/POCO)</b>Activa <b>Depuración USB (ajustes de seguridad)</b> y reinicia el celular. Vale también por WiFi.</div>
+        <div><b>El Firewall bloquea las conexiones</b>En <b>Esta PC</b> aparece un aviso con el botón <b>Arreglar</b>.</div>
+      </div>
+    </div>
+
     <div class="acciones"><button class="btn" id="guiaOk">¡Entendido!</button></div>
   </div>
 </div>
@@ -2738,6 +2867,13 @@ $("btnAyuda").onclick = abrirGuia;
 document.querySelector("header .logo").addEventListener("click", abrirGuia);
 $("guiaOk").onclick = async () => { $("modalGuia").classList.add("oculto"); if(!config.guiaVista){ config.guiaVista = true; await guardarConfig(); } };
 $("modalGuia").addEventListener("mousedown", e => { if(e.target === $("modalGuia")) $("guiaOk").click(); });
+function pestanaGuia(g){
+  document.querySelectorAll("#guiaTabs button").forEach(b => b.classList.toggle("sel", b.dataset.g === g));
+  document.querySelectorAll(".guia-pane").forEach(p => p.classList.toggle("sel", p.dataset.g === g));
+}
+$("guiaTabs").addEventListener("click", e => { const b = e.target.closest("button[data-g]"); if(b) pestanaGuia(b.dataset.g); });
+document.querySelector('.guia-pane[data-g="empezar"]').addEventListener("click", e => { const b = e.target.closest("button[data-ir]"); if(b) pestanaGuia(b.dataset.ir); });
+$("bGuiaEsta").onclick = () => { abrirGuia(); pestanaGuia("empezar"); };
 
 
 // ================= Conexión por internet desde el navegador =================
@@ -3683,9 +3819,10 @@ $("celLista").addEventListener("click", async e => {
 $("bAgregarCel").onclick = () => abrirAsistenteCel();
 
 // ---------- Asistente para agregar un celular ----------
-function abrirAsistenteCel(){ $("modalCel").classList.remove("oculto"); pintarAsistenteCel(); celRefrescar(); }
+function abrirAsistenteCel(){ celPaso = 1; firmaAsistCel = ""; $("modalCel").classList.remove("oculto"); pintarAsistenteCel(); celRefrescar(); }
 $("cerrarCel").onclick = () => $("modalCel").classList.add("oculto");
-let firmaAsistCel = "";
+let firmaAsistCel = "", celPaso = 1;
+const progCel = n => `<div class="cel-prog">${[1, 2, 3].map(i => `<i class="${i <= n ? "ya" : ""}"></i>`).join("")}</div><div style="color:var(--suave);font-size:12px;margin:-8px 0 10px">Paso ${n} de 3</div>`;
 function pintarAsistenteCel(){
   const c = $("celPasos");
   if(!celEst){ c.innerHTML = "Cargando…"; firmaAsistCel = ""; return; }
@@ -3693,59 +3830,81 @@ function pintarAsistenteCel(){
     const f = "prep|" + celEst.preparando + "|" + (celEst.error || "");
     if(f === firmaAsistCel) return;
     firmaAsistCel = f;
-    c.innerHTML = `<p>Para manejar celulares, RemotoPC baja una sola vez el motor gratuito de <b>scrcpy</b> (12 MB, código abierto). Se revisa que sea el archivo oficial.</p>
+    c.innerHTML = `<p class="cel-paso-tit">Primero: preparar esta PC</p><p>Para manejar celulares, RemotoPC baja una sola vez el motor gratuito de <b>scrcpy</b> (12 MB, código abierto). Se revisa que sea el archivo oficial.</p>
       ${celEst.error ? `<div class="errorbox">${escapar(celEst.error)}</div>` : ""}
       <button class="btn" id="celPreparar" ${celEst.preparando ? "disabled" : ""}>${celEst.preparando ? "⏳ Bajando…" : "Preparar"}</button>`;
     const bp = $("celPreparar"); if(bp) bp.onclick = async () => { bp.disabled = true; bp.textContent = "⏳ Bajando…"; await apiLocal("cel/accion", {accion: "preparar"}).catch(() => {}); celRefrescar(); };
     return;
   }
-  // La parte fija se dibuja una sola vez (así no se cierra lo abierto ni se borra lo escrito).
-  if(firmaAsistCel.slice(0, 5) !== "pasos"){
-    firmaAsistCel = "pasos";
-    c.innerHTML = `<ol class="cel-pasos">
-      <li><b>Activa las Opciones de desarrollador</b> (una sola vez): Ajustes → Acerca del teléfono → toca <b>7 veces</b> «Versión del SO» (Xiaomi/POCO: «Versión de HyperOS» o «MIUI»; otros: «Número de compilación»).</li>
-      <li>En <b>Ajustes → Opciones adicionales → Opciones de desarrollador</b> activa <b>Depuración inalámbrica</b>. En Xiaomi/POCO/Redmi activa también <b>Depuración USB (ajustes de seguridad)</b>: sin eso los toques no funcionan.</li>
-      <li>Entra a <b>Depuración inalámbrica → Vincular dispositivo con código</b>. Tu celular aparece aquí abajo: escribe el código de 6 dígitos.</li>
-    </ol>
-    <div class="cel-encontrados" id="celEncontrados"></div>
-    <details class="cel-manual" id="celManual"><summary>¿No aparece? Escríbelo a mano</summary>
-      <div class="cel-paso-m"><b>1. Vincular</b> (una sola vez): en la ventana «Vincular con código» del celular salen un <b>código</b> y una <b>IP:puerto</b>.</div>
-      <div class="cel-vin"><input id="celManualDir" placeholder="IP:puerto del código (ej. 192.168.18.40:37123)"><input id="celManualCod" inputmode="numeric" maxlength="8" placeholder="Código"><button class="btn chico" id="celManualVin">Vincular</button></div>
-      <div class="cel-paso-m"><b>2. Conectar</b>: cierra esa ventana. En la pantalla «Depuración inalámbrica» sale <b>«Dirección IP y puerto»</b> (el puerto es distinto al del código).</div>
-      <div class="cel-vin"><input id="celManualCon2" placeholder="Dirección IP y puerto (ej. 192.168.18.40:41235)"><button class="btn chico" id="celManualCon">Conectar</button></div>
-    </details>
-    <details class="cel-manual"><summary>Android 10 o más viejo (con cable USB)</summary>
-      <small>Activa <b>Depuración USB</b>, conecta el cable y acepta «¿Permitir depuración USB?» en el celular. Aparecerá en la lista; luego puedes pulsar «Pasar a WiFi» y desenchufar el cable.</small>
-    </details>
-    <p id="celYaTienes" style="color:var(--ok)"></p>`;
-    $("celManualVin").onclick = () => vincularCel($("celManualDir").value.trim(), $("celManualCod").value.trim());
-    $("celManualCon").onclick = async () => {
-      const dir = $("celManualCon2").value.trim();
-      if(!dir){ toast("Escribe la IP:puerto que sale en «Depuración inalámbrica»"); return; }
-      const r = await apiLocal("cel/accion", {accion: "conectar", dir}).catch(e => ({ok: false, msg: e.message}));
-      toast(r.ok ? "✓ " + r.msg : "✗ " + r.msg); celRefrescar();
-    };
+  // La parte fija de cada paso se dibuja una vez (no se cierra nada ni se borra lo escrito).
+  if(!firmaAsistCel.startsWith("p" + celPaso + "|")){
+    firmaAsistCel = "p" + celPaso + "|";
+    if(celPaso === 1){
+      c.innerHTML = progCel(1) + `<p class="cel-paso-tit">Prepara el celular (una sola vez)</p>
+        <ol class="gpasos">
+          <li><b>Ajustes → Acerca del teléfono</b> → toca <b>7 veces</b> «Versión del SO» (Xiaomi/POCO: «Versión de HyperOS» o «MIUI»; otros: «Número de compilación»). Se activan las <b>Opciones de desarrollador</b>.</li>
+          <li><b>Ajustes → Opciones adicionales → Opciones de desarrollador</b> → activa <b>Depuración inalámbrica</b>.</li>
+          <li>Solo <b>Xiaomi / POCO / Redmi</b>: activa también <b>Depuración USB (ajustes de seguridad)</b> y <b>reinicia el celular</b>. Sin esto se ve la pantalla pero no se puede tocar.</li>
+        </ol>
+        <details class="cel-manual"><summary>Android 10 o más viejo (con cable USB)</summary>
+          <small>Activa <b>Depuración USB</b>, conecta el cable y acepta «¿Permitir depuración USB?» en el celular. Aparecerá en la lista de Celulares; luego pulsa «Pasar a WiFi» y desenchufa el cable.</small></details>
+        <div class="cel-nav"><span></span><button class="btn" data-paso="2">Listo, siguiente →</button></div>`;
+    } else if(celPaso === 2){
+      c.innerHTML = progCel(2) + `<p class="cel-paso-tit">Vincula con el código</p>
+        <p class="cel-paso-sub">En el celular: <b>Depuración inalámbrica → Vincular dispositivo con código</b>. Deja esa ventana abierta. El celular y la PC, en la misma casa (mismo WiFi/router).</p>
+        <div class="cel-encontrados" id="celEncontrados"></div>
+        <div class="cel-paso-m"><b>O escríbelo a mano:</b> la <b>IP:puerto</b> y el <b>código</b> que salen en esa ventana.</div>
+        <div class="cel-vin"><input id="celManualDir" placeholder="IP:puerto (ej. 192.168.18.40:37123)"><input id="celManualCod" inputmode="numeric" maxlength="8" placeholder="Código"><button class="btn chico" id="celManualVin">Vincular</button></div>
+        <div class="cel-nav"><button class="btn sec" data-paso="1">← Atrás</button><button class="btn sec" data-paso="3">Ya lo vinculé antes →</button></div>`;
+      $("celManualVin").onclick = () => vincularCel($("celManualDir").value.trim(), $("celManualCod").value.trim());
+    } else {
+      c.innerHTML = progCel(3) + `<p class="cel-paso-tit">Conecta</p>
+        <div id="celListo"></div>
+        <div id="celConManual">
+          <p class="cel-paso-sub">Normalmente se conecta solo en unos segundos. Si no, cierra la ventana del código en el celular: en <b>Depuración inalámbrica</b> sale <b>«Dirección IP y puerto»</b> (otro puerto). Escríbela aquí:</p>
+          <div class="cel-vin"><input id="celManualCon2" placeholder="Dirección IP y puerto (ej. 192.168.18.40:41235)"><button class="btn chico" id="celManualCon">Conectar</button></div>
+        </div>
+        <div class="cel-nav"><button class="btn sec" data-paso="2">← Atrás</button><span></span></div>`;
+      $("celManualCon").onclick = async () => {
+        const dir = $("celManualCon2").value.trim();
+        if(!dir){ toast("Escribe la «Dirección IP y puerto» que sale en Depuración inalámbrica"); return; }
+        const r = await apiLocal("cel/accion", {accion: "conectar", dir}).catch(e => ({ok: false, msg: e.message}));
+        toast(r.ok ? "✓ " + r.msg : "✗ " + r.msg); celRefrescar();
+      };
+    }
+    c.querySelectorAll("[data-paso]").forEach(b => b.onclick = () => { celPaso = +b.dataset.paso; pintarAsistenteCel(); });
   }
-  // Solo la lista de encontrados cambia (sin perder lo que escribiste en los códigos).
-  const vin = celEst.vinculables || [];
-  const f = "pasos|" + vin.map(v => v.dir).join(",");
-  if(f !== firmaAsistCel){
-    firmaAsistCel = f;
+  // Partes que cambian solas.
+  if(celPaso === 2){
+    const vin = celEst.vinculables || [];
     const enc = $("celEncontrados");
-    const escritos = {};
-    enc.querySelectorAll("input[data-dir]").forEach(i => escritos[i.dataset.dir] = i.value);
-    enc.innerHTML = vin.length ? vin.map(v => `<div class="cel-vin"><span>📱 ${escapar(v.dir)}</span><input inputmode="numeric" maxlength="8" placeholder="Código" data-dir="${escapar(v.dir)}" value="${escapar(escritos[v.dir] || "")}"><button class="btn chico" data-vincular="${escapar(v.dir)}">Vincular</button></div>`).join("")
-      : `<div class="cel-buscando">🔎 Buscando celulares en tu WiFi… (deja abierta en el celular la ventana del código; la PC y el celular deben estar en la misma red)
-         <div id="celAyudaBusca" class="oculto" style="margin-top:8px;color:var(--texto)">¿No aparece después de unos segundos? Puede ser el Firewall de Windows (si preguntó por <b>adb</b>, permítelo) o tu módem, que no deja buscar entre cable y WiFi. <b>Usa «Escríbelo a mano»</b>: funciona siempre.</div></div>`;
-    enc.querySelectorAll("[data-vincular]").forEach(b => b.onclick = () => vincularCel(b.dataset.vincular, enc.querySelector(`input[data-dir="${b.dataset.vincular}"]`).value.trim()));
+    const f = vin.map(v => v.dir).join(",");
+    if(enc.dataset.f !== f || !enc.innerHTML){
+      enc.dataset.f = f;
+      const escritos = {};
+      enc.querySelectorAll("input[data-dir]").forEach(i => escritos[i.dataset.dir] = i.value);
+      enc.innerHTML = vin.length ? vin.map(v => `<div class="cel-vin"><span>📱 ${escapar(v.dir)}</span><input inputmode="numeric" maxlength="8" placeholder="Código" data-dir="${escapar(v.dir)}" value="${escapar(escritos[v.dir] || "")}"><button class="btn chico" data-vincular="${escapar(v.dir)}">Vincular</button></div>`).join("")
+        : `<div class="cel-buscando">🔎 Buscando tu celular en la red…<div id="celAyudaBusca" class="oculto" style="margin-top:8px;color:var(--texto)">¿No aparece? Puede ser el Firewall de Windows (si preguntó por <b>adb</b>, permítelo) o tu módem. <b>Escríbelo a mano</b> aquí abajo: funciona siempre.</div></div>`;
+      enc.querySelectorAll("[data-vincular]").forEach(b => b.onclick = () => vincularCel(b.dataset.vincular, enc.querySelector(`input[data-dir="${b.dataset.vincular}"]`).value.trim()));
+    }
+    if(!vin.length){
+      if(!pintarAsistenteCel.desde) pintarAsistenteCel.desde = Date.now();
+      const ay = $("celAyudaBusca");
+      if(ay && Date.now() - pintarAsistenteCel.desde > 12000) ay.classList.remove("oculto");
+    } else pintarAsistenteCel.desde = 0;
   }
-  if(!vin.length){
-    if(!pintarAsistenteCel.desde) pintarAsistenteCel.desde = Date.now();
-    const ay = $("celAyudaBusca");
-    if(ay && Date.now() - pintarAsistenteCel.desde > 12000) ay.classList.remove("oculto");
-  } else pintarAsistenteCel.desde = 0;
-  const n = (celEst.celulares || []).length;
-  $("celYaTienes").textContent = n ? `✓ Ya tienes ${n} celular(es) en la lista. Puedes cerrar esta ventana.` : "";
+  if(celPaso === 3){
+    const cels = (celEst.celulares || []).filter(x => x.estado === "device");
+    const l = $("celListo");
+    const f = cels.map(x => x.serie).join(",");
+    if(l.dataset.f !== f){
+      l.dataset.f = f;
+      l.innerHTML = cels.length ? `<div class="gnota" style="border-color:rgba(46,204,113,.45);background:rgba(46,204,113,.08)">✓ <b>¡Listo!</b> Tu celular está conectado.</div>` +
+        cels.map(x => `<div class="cel-vin" style="margin:6px 0"><span>📱 <b>${escapar(x.modelo)}</b></span><button class="btn chico" data-ver2="${escapar(x.serie)}" data-nombre="${escapar(x.modelo)}">Ver y manejar →</button></div>`).join("") : "";
+      l.querySelectorAll("[data-ver2]").forEach(b => b.onclick = () => { $("modalCel").classList.add("oculto"); abrirCel(b.dataset.ver2, b.dataset.nombre); });
+      $("celConManual").classList.toggle("oculto", cels.length > 0);
+    }
+  }
 }
 async function vincularCel(dir, cod){
   if(!dir){ toast("Escribe la IP:puerto que sale junto al código en el celular"); return; }
@@ -3753,14 +3912,7 @@ async function vincularCel(dir, cod){
   toast("Vinculando…");
   const r = await apiLocal("cel/accion", {accion: "vincular", dir, codigo: cod}).catch(e => ({ok: false, msg: e.message}));
   toast(r.ok ? "✓ " + r.msg : "✗ " + r.msg);
-  if(r.ok){
-    // Si en unos segundos no aparece solo, pedir la dirección de conexión.
-    setTimeout(() => {
-      if((celEst && celEst.celulares || []).length) return;
-      const m = $("celManual"); if(m) m.open = true;
-      const c2 = $("celManualCon2"); if(c2){ c2.focus(); toast("Vinculado. Ahora escribe la «Dirección IP y puerto» de Depuración inalámbrica y pulsa Conectar"); }
-    }, 9000);
-  }
+  if(r.ok){ celPaso = 3; pintarAsistenteCel(); }
   setTimeout(celRefrescar, 1500); setTimeout(celRefrescar, 4000); setTimeout(celRefrescar, 8000);
 }
 $("cerrarCel").addEventListener("click", () => { firmaAsistCel = ""; });
