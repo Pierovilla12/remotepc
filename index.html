@@ -458,11 +458,14 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
   .cel-encontrados{display:flex;flex-direction:column;gap:8px;margin:10px 0}
   .cel-vin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .cel-vin span{flex:1;min-width:150px}
-  .cel-vin input{width:110px;flex:none}
-  .cel-vin input#celManualDir{flex:1;width:auto;min-width:180px}
+  .cel-vin input{width:110px;flex:none;background:var(--fondo);border:1px solid var(--borde2);color:var(--texto);border-radius:10px;padding:9px 11px;font:inherit;font-size:13px}
+  .cel-vin input:focus{outline:none;border-color:var(--acento)}
+  .cel-vin input#celManualDir,.cel-vin input#celManualCon2{flex:1;width:auto;min-width:180px}
   .cel-buscando{padding:12px;border-radius:12px;background:var(--panel2);color:var(--suave);font-size:12.5px}
   .cel-manual{margin-top:8px;font-size:12.5px;color:var(--suave)}
   .cel-manual summary{cursor:pointer;color:var(--texto);margin-bottom:6px}
+  .cel-paso-m{margin:10px 0 6px;color:var(--texto);line-height:1.5}
+  .enlace{background:none;border:0;padding:0;color:#7fb0ff;text-decoration:underline;cursor:pointer;font:inherit}
   #celVisor{position:fixed;inset:0;z-index:60;background:#05070a;display:flex;flex-direction:column}
   #celBarra{display:flex;gap:6px;align-items:center;padding:6px 10px;background:#0f141c;border-bottom:1px solid var(--borde);color:var(--texto);font-size:13px;flex-wrap:wrap}
   #celBarra #celStats{color:var(--suave);font-size:12px;margin-left:8px}
@@ -3678,49 +3681,85 @@ $("bAgregarCel").onclick = () => abrirAsistenteCel();
 // ---------- Asistente para agregar un celular ----------
 function abrirAsistenteCel(){ $("modalCel").classList.remove("oculto"); pintarAsistenteCel(); celRefrescar(); }
 $("cerrarCel").onclick = () => $("modalCel").classList.add("oculto");
+let firmaAsistCel = "";
 function pintarAsistenteCel(){
   const c = $("celPasos");
-  if(!celEst){ c.innerHTML = "Cargando…"; return; }
+  if(!celEst){ c.innerHTML = "Cargando…"; firmaAsistCel = ""; return; }
   if(!celEst.herramientas){
+    const f = "prep|" + celEst.preparando + "|" + (celEst.error || "");
+    if(f === firmaAsistCel) return;
+    firmaAsistCel = f;
     c.innerHTML = `<p>Para manejar celulares, RemotoPC baja una sola vez el motor gratuito de <b>scrcpy</b> (12 MB, código abierto). Se revisa que sea el archivo oficial.</p>
       ${celEst.error ? `<div class="errorbox">${escapar(celEst.error)}</div>` : ""}
       <button class="btn" id="celPreparar" ${celEst.preparando ? "disabled" : ""}>${celEst.preparando ? "⏳ Bajando…" : "Preparar"}</button>`;
-    const bp = $("celPreparar"); if(bp) bp.onclick = async () => { await apiLocal("cel/accion", {accion: "preparar"}).catch(() => {}); celRefrescar(); };
+    const bp = $("celPreparar"); if(bp) bp.onclick = async () => { bp.disabled = true; bp.textContent = "⏳ Bajando…"; await apiLocal("cel/accion", {accion: "preparar"}).catch(() => {}); celRefrescar(); };
     return;
   }
+  // La parte fija se dibuja una sola vez (así no se cierra lo abierto ni se borra lo escrito).
+  if(firmaAsistCel.slice(0, 5) !== "pasos"){
+    firmaAsistCel = "pasos";
+    c.innerHTML = `<ol class="cel-pasos">
+      <li><b>Activa las Opciones de desarrollador</b> (una sola vez): Ajustes → Acerca del teléfono → toca <b>7 veces</b> «Versión del SO» (Xiaomi/POCO: «Versión de HyperOS» o «MIUI»; otros: «Número de compilación»).</li>
+      <li>En <b>Ajustes → Opciones adicionales → Opciones de desarrollador</b> activa <b>Depuración inalámbrica</b>. En Xiaomi/POCO/Redmi activa también <b>Depuración USB (ajustes de seguridad)</b>: sin eso los toques no funcionan.</li>
+      <li>Entra a <b>Depuración inalámbrica → Vincular dispositivo con código</b>. Tu celular aparece aquí abajo: escribe el código de 6 dígitos.</li>
+    </ol>
+    <div class="cel-encontrados" id="celEncontrados"></div>
+    <details class="cel-manual" id="celManual"><summary>¿No aparece? Escríbelo a mano</summary>
+      <div class="cel-paso-m"><b>1. Vincular</b> (una sola vez): en la ventana «Vincular con código» del celular salen un <b>código</b> y una <b>IP:puerto</b>.</div>
+      <div class="cel-vin"><input id="celManualDir" placeholder="IP:puerto del código (ej. 192.168.18.40:37123)"><input id="celManualCod" inputmode="numeric" maxlength="8" placeholder="Código"><button class="btn chico" id="celManualVin">Vincular</button></div>
+      <div class="cel-paso-m"><b>2. Conectar</b>: cierra esa ventana. En la pantalla «Depuración inalámbrica» sale <b>«Dirección IP y puerto»</b> (el puerto es distinto al del código).</div>
+      <div class="cel-vin"><input id="celManualCon2" placeholder="Dirección IP y puerto (ej. 192.168.18.40:41235)"><button class="btn chico" id="celManualCon">Conectar</button></div>
+    </details>
+    <details class="cel-manual"><summary>Android 10 o más viejo (con cable USB)</summary>
+      <small>Activa <b>Depuración USB</b>, conecta el cable y acepta «¿Permitir depuración USB?» en el celular. Aparecerá en la lista; luego puedes pulsar «Pasar a WiFi» y desenchufar el cable.</small>
+    </details>
+    <p id="celYaTienes" style="color:var(--ok)"></p>`;
+    $("celManualVin").onclick = () => vincularCel($("celManualDir").value.trim(), $("celManualCod").value.trim());
+    $("celManualCon").onclick = async () => {
+      const dir = $("celManualCon2").value.trim();
+      if(!dir){ toast("Escribe la IP:puerto que sale en «Depuración inalámbrica»"); return; }
+      const r = await apiLocal("cel/accion", {accion: "conectar", dir}).catch(e => ({ok: false, msg: e.message}));
+      toast(r.ok ? "✓ " + r.msg : "✗ " + r.msg); celRefrescar();
+    };
+  }
+  // Solo la lista de encontrados cambia (sin perder lo que escribiste en los códigos).
   const vin = celEst.vinculables || [];
-  const ya = c.querySelector("#celManualDir");
-  const manualDir = ya ? ya.value : "", manualCod = ya ? $("celManualCod").value : "";
-  c.innerHTML = `<ol class="cel-pasos">
-    <li><b>Activa las Opciones de desarrollador</b> (una sola vez): Ajustes → Acerca del teléfono → toca <b>7 veces</b> «Versión del SO» (Xiaomi/POCO: «Versión de HyperOS» o «MIUI»; otros: «Número de compilación»).</li>
-    <li>En <b>Ajustes → Opciones adicionales → Opciones de desarrollador</b> activa <b>Depuración inalámbrica</b>. En Xiaomi/POCO/Redmi activa también <b>Depuración USB (ajustes de seguridad)</b>: sin eso los toques no funcionan.</li>
-    <li>Entra a <b>Depuración inalámbrica → Vincular dispositivo con código</b>. Tu celular aparece aquí abajo: escribe el código de 6 dígitos.</li>
-  </ol>
-  <div class="cel-encontrados">${vin.length ? vin.map(v => `<div class="cel-vin"><span>📱 ${escapar(v.dir)}</span><input inputmode="numeric" maxlength="8" placeholder="Código" data-dir="${escapar(v.dir)}"><button class="btn chico" data-vincular="${escapar(v.dir)}">Vincular</button></div>`).join("")
-    : `<div class="cel-buscando">🔎 Buscando celulares en tu WiFi… (deja abierta en el celular la ventana del código; la PC y el celular deben estar en el mismo WiFi)</div>`}</div>
-  <details class="cel-manual"><summary>¿No aparece? Escríbelo a mano</summary>
-    <div class="cel-vin"><input id="celManualDir" placeholder="IP:puerto (ej. 192.168.18.40:37123)" value="${escapar(manualDir)}"><input id="celManualCod" inputmode="numeric" maxlength="8" placeholder="Código" value="${escapar(manualCod)}"><button class="btn chico" id="celManualVin">Vincular</button></div>
-    <small>Si ya lo vinculaste antes, escribe la IP:puerto que sale en «Depuración inalámbrica» (arriba, no la del código) y pulsa <a href="#" id="celManualCon">conectar</a>.</small>
-  </details>
-  <details class="cel-manual"><summary>Android 10 o más viejo (con cable USB)</summary>
-    <small>Activa <b>Depuración USB</b>, conecta el cable y acepta «¿Permitir depuración USB?» en el celular. Aparecerá en la lista; luego puedes pulsar «Pasar a WiFi» y desenchufar el cable.</small>
-  </details>
-  ${(celEst.celulares || []).length ? `<p style="color:var(--ok)">✓ Ya tienes ${(celEst.celulares || []).length} celular(es) en la lista. Puedes cerrar esta ventana.</p>` : ""}`;
-  const vincular = async (dir, cod) => {
-    if(!cod || cod.length < 6){ toast("Escribe el código de 6 dígitos que muestra el celular"); return; }
-    toast("Vinculando…");
-    const r = await apiLocal("cel/accion", {accion: "vincular", dir, codigo: cod}).catch(e => ({ok: false, msg: e.message}));
-    toast(r.ok ? "✓ " + r.msg : "✗ " + r.msg);
-    setTimeout(celRefrescar, 1500); setTimeout(celRefrescar, 4000);
-  };
-  c.querySelectorAll("[data-vincular]").forEach(b => b.onclick = () => vincular(b.dataset.vincular, c.querySelector(`input[data-dir="${b.dataset.vincular}"]`).value.trim()));
-  $("celManualVin").onclick = () => vincular($("celManualDir").value.trim(), $("celManualCod").value.trim());
-  $("celManualCon").onclick = async e => {
-    e.preventDefault();
-    const r = await apiLocal("cel/accion", {accion: "conectar", dir: $("celManualDir").value.trim()}).catch(e => ({ok: false, msg: e.message}));
-    toast(r.ok ? "✓ " + r.msg : "✗ " + r.msg); celRefrescar();
-  };
+  const f = "pasos|" + vin.map(v => v.dir).join(",");
+  if(f !== firmaAsistCel){
+    firmaAsistCel = f;
+    const enc = $("celEncontrados");
+    const escritos = {};
+    enc.querySelectorAll("input[data-dir]").forEach(i => escritos[i.dataset.dir] = i.value);
+    enc.innerHTML = vin.length ? vin.map(v => `<div class="cel-vin"><span>📱 ${escapar(v.dir)}</span><input inputmode="numeric" maxlength="8" placeholder="Código" data-dir="${escapar(v.dir)}" value="${escapar(escritos[v.dir] || "")}"><button class="btn chico" data-vincular="${escapar(v.dir)}">Vincular</button></div>`).join("")
+      : `<div class="cel-buscando">🔎 Buscando celulares en tu WiFi… (deja abierta en el celular la ventana del código; la PC y el celular deben estar en la misma red)
+         <div id="celAyudaBusca" class="oculto" style="margin-top:8px;color:var(--texto)">¿No aparece después de unos segundos? Puede ser el Firewall de Windows (si preguntó por <b>adb</b>, permítelo) o tu módem, que no deja buscar entre cable y WiFi. <b>Usa «Escríbelo a mano»</b>: funciona siempre.</div></div>`;
+    enc.querySelectorAll("[data-vincular]").forEach(b => b.onclick = () => vincularCel(b.dataset.vincular, enc.querySelector(`input[data-dir="${b.dataset.vincular}"]`).value.trim()));
+  }
+  if(!vin.length){
+    if(!pintarAsistenteCel.desde) pintarAsistenteCel.desde = Date.now();
+    const ay = $("celAyudaBusca");
+    if(ay && Date.now() - pintarAsistenteCel.desde > 12000) ay.classList.remove("oculto");
+  } else pintarAsistenteCel.desde = 0;
+  const n = (celEst.celulares || []).length;
+  $("celYaTienes").textContent = n ? `✓ Ya tienes ${n} celular(es) en la lista. Puedes cerrar esta ventana.` : "";
 }
+async function vincularCel(dir, cod){
+  if(!dir){ toast("Escribe la IP:puerto que sale junto al código en el celular"); return; }
+  if(!cod || cod.length < 6){ toast("Escribe el código de 6 dígitos que muestra el celular"); return; }
+  toast("Vinculando…");
+  const r = await apiLocal("cel/accion", {accion: "vincular", dir, codigo: cod}).catch(e => ({ok: false, msg: e.message}));
+  toast(r.ok ? "✓ " + r.msg : "✗ " + r.msg);
+  if(r.ok){
+    // Si en unos segundos no aparece solo, pedir la dirección de conexión.
+    setTimeout(() => {
+      if((celEst && celEst.celulares || []).length) return;
+      const m = $("celManual"); if(m) m.open = true;
+      const c2 = $("celManualCon2"); if(c2){ c2.focus(); toast("Vinculado. Ahora escribe la «Dirección IP y puerto» de Depuración inalámbrica y pulsa Conectar"); }
+    }, 9000);
+  }
+  setTimeout(celRefrescar, 1500); setTimeout(celRefrescar, 4000); setTimeout(celRefrescar, 8000);
+}
+$("cerrarCel").addEventListener("click", () => { firmaAsistCel = ""; });
 
 // ---------- Visor ----------
 function abrirCel(serie, nombre){
