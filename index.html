@@ -872,6 +872,23 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
                 Algunas redes (sobre todo <b>datos móviles</b>) no dejan conexión directa: se queda en “Abriendo camino…” y falla.
                 Con el relevo, en esos casos el video pasa por un servidor intermedio. Si hay camino directo, se sigue usando el directo. En la laptop no se instala nada.
               </div></details>
+            <details class="qr-local" id="relDetalles"><summary>Configurar con Cloudflare (relevo en Lima, 1.000 GB gratis al mes) · recomendado</summary>
+              <ol class="gpasos" style="margin:10px 0">
+                <li><b>Crea tu cuenta gratis</b> con tu correo y una contraseña, y confírmala con el correo que te llega. No pide tarjeta.
+                  <div class="qr-botones" style="margin-top:6px"><button class="btn sec chico" data-abrir="https://dash.cloudflare.com/sign-up">Crear cuenta en Cloudflare ↗</button></div></li>
+                <li>Ya dentro, abre el menú <b>Realtime</b> → <b>TURN Server</b> → <b>Create</b>. Ponle de nombre <b>RemotoPC</b>.
+                  <div class="qr-botones" style="margin-top:6px"><button class="btn sec chico" data-abrir="https://dash.cloudflare.com/?to=/:account/calls">Ir a TURN Server ↗</button></div></li>
+                <li>Copia el <b>Turn Token ID</b> y el <b>API Token</b> y pégalos aquí abajo. El API Token <b>se muestra una sola vez</b>: si lo pierdes, crea otro.</li>
+              </ol>
+              <label class="campo">Turn Token ID</label>
+              <input type="text" id="relID" autocomplete="off" spellcheck="false" placeholder="Ej.: 1a2b3c4d…">
+              <label class="campo">API Token</label>
+              <input type="password" id="relToken" autocomplete="off" spellcheck="false" placeholder="Se muestra una sola vez en Cloudflare">
+              <div class="qr-botones">
+                <button class="btn chico" id="relGuardar">Probar y guardar</button>
+                <button class="btn sec chico oculto" id="relQuitar">Quitar relevo</button>
+              </div>
+            </details>
             <details class="qr-local" id="relDetallesE"><summary>Configurar con ExpressTURN (1 TB gratis, sin tarjeta, servidores lejos)</summary>
               <ol style="color:var(--suave);font-size:12.5px;line-height:1.6;padding-left:18px;margin:8px 0">
                 <li>Crea una cuenta gratis en <b>expressturn.com</b> (solo correo).</li>
@@ -887,21 +904,6 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
               <div class="qr-botones">
                 <button class="btn chico" id="relEGuardar">Probar y guardar</button>
                 <button class="btn sec chico oculto" id="relEQuitar">Quitar</button>
-              </div>
-            </details>
-            <details class="qr-local" id="relDetalles"><summary>Configurar con Cloudflare (relevo en Lima, 1.000 GB gratis al mes) · recomendado</summary>
-              <ol style="color:var(--suave);font-size:12.5px;line-height:1.6;padding-left:18px;margin:8px 0">
-                <li>Crea una cuenta gratis en <b>dash.cloudflare.com</b>.</li>
-                <li>Menú <b>Realtime</b> (o “Calls”) → <b>TURN Server</b> → <b>Create</b>.</li>
-                <li>Copia el <b>Turn Token ID</b> y el <b>API Token</b> y pégalos aquí.</li>
-              </ol>
-              <label class="campo">Turn Token ID</label>
-              <input type="text" id="relID" autocomplete="off" spellcheck="false" placeholder="Ej.: 1a2b3c4d…">
-              <label class="campo">API Token</label>
-              <input type="password" id="relToken" autocomplete="off" spellcheck="false" placeholder="Se muestra una sola vez en Cloudflare">
-              <div class="qr-botones">
-                <button class="btn chico" id="relGuardar">Probar y guardar</button>
-                <button class="btn sec chico oculto" id="relQuitar">Quitar relevo</button>
               </div>
             </details>
           </section>
@@ -939,6 +941,7 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
       <button data-g="lejos">🌎 Otra casa o país</button>
       <button data-g="cel">📱 Desde el celular</button>
       <button data-g="manejarcel">🎮 Manejar tu celular</button>
+      <button data-g="relevo">🛰 Relevo gratis</button>
       <button data-g="atajos">⌨ Atajos</button>
       <button data-g="problemas">🛟 Problemas</button>
     </div>
@@ -975,7 +978,7 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
         <li>Copia el <b>Código de internet</b> (9 números, por ejemplo 835 477 174) y la <b>Contraseña</b>.</li>
         <li>En la otra laptop (con RemotoPC instalado): <b>Mis PCs</b> → <b>Agregar PC</b> → pega el código y la contraseña → <b>Conectar</b>.</li>
       </ol>
-      <div class="gnota">🛰 Si se queda en «Abriendo camino…», activa el <b>relevo</b> en la PC: <b>Esta PC → ⚙ Ajustes → Relevo</b> (Cloudflare, gratis). El video pasa por un servidor solo cuando no hay camino directo.</div>
+      <div class="gnota">🛰 Si se queda en «Abriendo camino…», activa el <b>relevo gratis</b> en la PC. Mira la pestaña <b>🛰 Relevo gratis</b>: ahí está cómo crear la cuenta de Cloudflare paso a paso.</div>
       <div class="gnota">🐢 Desde muy lejos (por ejemplo otra ciudad con otra compañía de internet) el ping sube. Si se traba, baja la calidad a <b>Equilibrado</b> o <b>Ahorro</b> en la burbuja.</div>
     </div>
 
@@ -1000,6 +1003,18 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
       <div class="gnota">📶 El celular y la PC deben estar en la <b>misma casa</b> (mismo WiFi/router). Después de reiniciar el celular, vuelve a encender <b>Depuración inalámbrica</b>.</div>
     </div>
 
+    <div class="guia-pane" data-g="relevo">
+      <p>Algunas redes (sobre todo los <b>datos del celular</b> y algunos módems) no dejan conexión directa y se queda en «Abriendo camino…». El <b>relevo</b> lo arregla: en esos casos el video pasa por un servidor de Cloudflare en Lima. Es <b>gratis</b> (1.000 GB al mes) y se configura <b>una sola vez, en la PC que vas a manejar</b>. En la laptop no se hace nada.</p>
+      <ol class="gpasos">
+        <li><b>Crea tu cuenta:</b> abre <b>dash.cloudflare.com/sign-up</b>, pon tu correo y una contraseña, y confirma con el correo que te llega. No pide tarjeta.
+          <div class="qr-botones" style="margin-top:6px"><button class="btn sec chico" data-abrir="https://dash.cloudflare.com/sign-up">Crear cuenta ↗</button></div></li>
+        <li><b>Crea la llave del relevo:</b> en el menú de la izquierda, <b>Realtime</b> → <b>TURN Server</b> → <b>Create</b>. Ponle de nombre <b>RemotoPC</b>.</li>
+        <li><b>Copia los dos datos</b> que te muestra: <b>Turn Token ID</b> y <b>API Token</b>. Ojo: el API Token se ve <b>una sola vez</b>.</li>
+        <li><b>Pégalos en RemotoPC:</b> <b>Esta PC → ⚙ Ajustes → Relevo → Configurar con Cloudflare</b> → <b>Probar y guardar</b>. Debe decir «Activo (Cloudflare)».</li>
+      </ol>
+      <div class="gnota">💡 Si hay camino directo, RemotoPC lo sigue usando (es más rápido): el relevo solo entra cuando hace falta. Al llegar a 900 GB en el mes deja de usarlo, así que nunca te cobran.</div>
+    </div>
+
     <div class="guia-pane" data-g="atajos">
       <p>Mientras estás conectado a otra PC:</p>
       <div class="atajos">
@@ -1019,7 +1034,7 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
 
     <div class="guia-pane" data-g="problemas">
       <div class="gprob">
-        <div><b>Se queda en «Abriendo camino…»</b>Activa el relevo en la PC: <b>Esta PC → ⚙ Ajustes → Relevo</b>. Revisa también en <b>⚙ Ajustes</b> que «Permitir conexiones por internet» esté encendido.</div>
+        <div><b>Se queda en «Abriendo camino…»</b>Activa el relevo gratis (pestaña <b>🛰 Relevo gratis</b>) en la PC: <b>Esta PC → ⚙ Ajustes → Relevo</b>. Revisa también en <b>⚙ Ajustes</b> que «Permitir conexiones por internet» esté encendido.</div>
         <div><b>La imagen se traba o se congela</b>Baja la calidad en la burbuja (Equilibrado o Ahorro). Si puedes, usa cable en la PC. En el celular, la app ya ajusta sola los FPS.</div>
         <div><b>Un aviso «¿Permitir cambios?» me deja atascado</b>En la PC: <b>Esta PC → ⚙ Ajustes → Control total → Instalar</b> (una vez).</div>
         <div><b>Se reinició la PC y no puedo entrar</b>RemotoPC se abre solo al encender (Ajustes). Si Windows pide contraseña al iniciar, activa el inicio de sesión automático con <b>netplwiz</b>.</div>
@@ -2928,6 +2943,8 @@ function pestanas(cont, attr, pane){
 pestanas("qrTabs", "q", ".q-pane"); pestanas("ajTabs", "a", ".a-pane");
 $("bAbrirQR").onclick = () => $("modalQR").classList.remove("oculto");
 $("bAjustes").onclick = () => $("modalAjustes").classList.remove("oculto");
+function abrirFuera(u){ if(esApp && window.rpcAbrirEnlace) window.rpcAbrirEnlace(u).catch(() => window.open(u, "_blank")); else window.open(u, "_blank"); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-abrir]"); if(b){ e.preventDefault(); abrirFuera(b.dataset.abrir); } });
 
 
 
