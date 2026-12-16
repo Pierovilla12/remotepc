@@ -480,6 +480,36 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
   #celMsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--texto);background:rgba(5,7,10,.75);font-size:14px;padding:20px}
 
   /* Esta PC ordenada */
+  /* v0.46: Esta PC en una sola pantalla */
+  .conecta{padding:20px 22px}
+  .conecta-tit>b{display:block;font-size:17px} .conecta-tit span{color:var(--suave);font-size:13px} .conecta-tit span b{color:var(--texto)}
+  .conecta-datos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+  .dato-gr{background:var(--panel2);border:1px solid var(--borde2);border-radius:16px;padding:14px 16px;min-width:0}
+  .dato-et{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--suave);margin-bottom:8px}
+  .dato-et .n{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#2dd4bf,#4c8dff);color:#04131a;display:grid;place-items:center;font-size:11px;letter-spacing:0}
+  .dato-fila{display:flex;align-items:center;gap:8px;min-height:44px}
+  .dato-fila .codigo-grande{flex:1;font-size:32px;min-width:0;white-space:nowrap}
+  .dato-gr .clave .valor{background:none;border:0;padding:0;font:700 26px/1.2 ui-monospace,Consolas,monospace;letter-spacing:2px;color:#e8eef8}
+  .dato-gr .enlace{font-size:12.5px}
+  .conecta-mas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .mas-tile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--borde);color:inherit;text-align:left;font:inherit;cursor:pointer;min-width:0}
+  div.mas-tile{cursor:default}
+  button.mas-tile:hover{border-color:var(--borde2);background:rgba(255,255,255,.06)}
+  .mas-ic{font-size:22px;flex:none}
+  .mas-tx{flex:1;min-width:0} .mas-tx b{display:block;font-size:14px} .mas-tx small{color:var(--suave);font-size:12px}
+  .mas-tile .ip{font:600 15px/1.3 ui-monospace,Consolas,monospace;color:#e8eef8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .mas-tile .ip small{display:none}
+  .mas-tile .flecha{font-size:24px;color:var(--suave);line-height:1}
+  .pie-esta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:4px}
+  .pie-esta small{color:var(--tenue);font-size:12px}
+  .a2 .conecta-mas{grid-template-columns:1fr 1fr} .a2 .mas-tile:first-child{grid-column:1/-1}
+  .a1 .conecta-datos,.a1 .conecta-mas{grid-template-columns:1fr} .a1 .pie-esta{flex-direction:column}
+  .tit-x{display:flex;align-items:center;gap:10px}
+  .tit-x .x{margin-left:auto;width:32px;height:32px;border-radius:10px;border:1px solid var(--borde2);background:var(--panel2);color:var(--suave);cursor:pointer;font-size:14px;flex:none}
+  .tit-x .x:hover{color:var(--texto)}
+  .q-pane,.a-pane{display:none} .q-pane.sel,.a-pane.sel{display:block}
+  .q-pane .qr-inet{margin-top:10px}
+  .modal.ajustes{max-width:760px;min-height:min(600px,calc(100vh - 36px))}
+  .modal.ajustes .tarjeta{margin:10px 0 0}
   .colus2{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grupo-tit{font-size:14.5px;font-weight:700;color:var(--texto);margin:2px 2px 10px}
   .grupo-tit small{display:block;font-weight:400;font-size:12px;color:var(--suave);margin-top:2px}
@@ -593,173 +623,40 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
         </div>
       </section>
 
-      <div class="colus colus2">
-        <div class="col hOn">
-          <div class="grupo-tit">🌎 Desde otra casa, otro país o con datos <small>con el código y la contraseña</small></div>
-          <section class="tarjeta" id="tInternet">
-            <div class="titulo">Código de internet</div>
-            <div class="dir-principal">
-              <div class="codigo-grande" id="codigoHost">— — —</div>
-              <button class="btn sec icono" id="copiarCodigo" title="Copiar código">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
-            </div>
+      <section class="tarjeta conecta hOn">
+        <div class="conecta-tit"><b>Para entrar a esta PC desde otro equipo</b><span>En tu laptop: <b>Mis PCs → Agregar PC</b> y pega estos dos datos.</span></div>
+        <div class="conecta-datos">
+          <div class="dato-gr">
+            <div class="dato-et"><span class="n">1</span>Código</div>
+            <div class="dato-fila"><div class="codigo-grande" id="codigoHost">— — —</div>
+              <button class="btn sec icono" id="copiarCodigo" title="Copiar código"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
             <div class="inet-estado"><i id="inetPunto"></i><span id="inetTexto">…</span></div>
-            <div class="qr-inet" id="qrInetFila">
-              <div class="qr-marco"><div class="qr grande" id="qrInet"></div></div>
-              <div class="qr-inet-txt">
-                <b>📱 Escanéalo con el celular</b>
-                <small>Se abre <b>RemotoPC web</b> con esta PC ya agregada: solo pones la contraseña. Con WiFi o con datos, desde donde estés.</small>
-                <div class="qr-botones">
-                  <button class="btn sec chico" id="copiarEnlace">Copiar enlace</button>
-                  <button class="btn sec chico" id="abrirEnlace">Abrir página</button>
-                </div>
-              </div>
-            </div>
-            <div class="interruptor" id="filaInternet" style="border-bottom:0;margin:8px 0 0;padding-bottom:0">
-              <div><b>Permitir conexiones por internet</b><small>Con el código y la contraseña entras desde otra casa, el celular con datos u otro país. Todo va cifrado con tu contraseña.</small></div>
-              <span class="sw" id="swInternet"></span>
-            </div>
-          </section>
-          <section class="tarjeta">
-            <div class="titulo">Contraseña</div>
-            <div class="clave">
-              <div class="valor" id="claveHost">••••••••••</div>
+          </div>
+          <div class="dato-gr">
+            <div class="dato-et"><span class="n">2</span>Contraseña</div>
+            <div class="dato-fila clave"><div class="valor" id="claveHost">••••••••••</div>
               <button class="btn sec icono" id="verClave" title="Mostrar u ocultar">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
               <button class="btn sec icono" id="copiarClave" title="Copiar">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
-              <button class="btn sec chico" id="bCambiar">Cambiar</button>
-            </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button></div>
+            <div class="inet-estado"><button class="enlace" id="bCambiar">Cambiar contraseña</button></div>
             <div class="oculto" id="formClave" style="display:flex;gap:8px;margin-top:10px">
               <input type="text" id="nuevaClave" placeholder="Nueva contraseña (vacío = generar una)" autocomplete="off" spellcheck="false">
               <button class="btn chico" id="guardarClave">Guardar</button>
             </div>
-          </section>
+          </div>
         </div>
-        <div class="col hOn">
-          <div class="grupo-tit">🏠 Desde la misma casa <small>mismo WiFi o cable: va directo</small></div>
-          <section class="tarjeta">
-            <div class="titulo">Dirección en tu red · la más directa</div>
-            <div class="dir-principal">
-              <div class="ip" id="dirPrincipal">—</div>
-              <button class="btn sec icono" id="copiarDir" title="Copiar">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
-            </div>
-            <details id="otras"><summary id="otrasTitulo">Otras direcciones</summary><div id="listaOtras" style="margin-top:6px"></div></details>
-            <details class="qr-local"><summary>QR para entrar desde el celular en este mismo WiFi</summary>
-              <div class="qr-fila" style="border-top:0;margin-top:6px;padding-top:4px">
-                <div class="qr" id="qr"></div>
-                <div><small>Escanéalo con la cámara (conectado al mismo WiFi) y se abre RemotoPC en el navegador, sin pasar por internet. Solo te pedirá la contraseña.</small></div>
-              </div></details>
-          </section>
-          <section class="tarjeta guia-rapida">
-            <div class="titulo">¿Cuál uso?</div>
-            <div class="cual">
-              <div><b>🏠 Misma casa</b><small>Laptop o celular en el mismo WiFi: usa la <b>dirección</b> (más rápida).</small></div>
-              <div><b>🌎 Otra casa o país</b><small>Usa el <b>código</b> de internet. Sin abrir puertos ni VPN.</small></div>
-              <div><b>📱 Celular</b><small>Escanea el <b>QR</b> o usa la app Android. Con WiFi o datos.</small></div>
-            </div>
-            <button class="btn sec chico" id="bGuiaEsta">📖 Ver la guía paso a paso</button>
-          </section>
+        <div class="conecta-mas">
+          <div class="mas-tile">
+            <div class="mas-ic">🏠</div>
+            <div class="mas-tx"><b>¿En la misma casa?</b><div class="ip" id="dirPrincipal">—</div></div>
+            <button class="btn sec icono" id="copiarDir" title="Copiar dirección"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+          </div>
+          <button class="mas-tile" id="bAbrirQR"><div class="mas-ic">📱</div><div class="mas-tx"><b>Desde el celular</b><small>Escanea un QR con la cámara</small></div><span class="flecha">›</span></button>
+          <button class="mas-tile" id="bGuiaEsta"><div class="mas-ic">📖</div><div class="mas-tx"><b>¿Cómo me conecto?</b><small>La guía, paso a paso</small></div><span class="flecha">›</span></button>
         </div>
-      </div>
-      <div class="grupo-tit" style="margin-top:6px">⚙ Ajustes</div>
-      <section class="tarjeta" id="tActualizar">
-            <div class="titulo">Versión y arranque</div>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-              <div style="flex:1;min-width:200px"><b id="actuVersion">Versión</b><small id="actuTxt" style="display:block;color:var(--suave)"></small></div>
-              <button class="btn sec chico" id="bActuBuscar">Buscar ahora</button>
-              <button class="btn chico oculto" id="bActuAhora">Actualizar ahora</button>
-            </div>
-            <div class="interruptor oculto" id="filaAlEncender" style="margin:8px 0 0">
-              <div><b>Abrir al encender la PC</b><small>Cuando la PC se reinicia o se enciende, RemotoPC se abre solo al entrar a tu usuario de Windows y queda listo para que te conectes.</small></div>
-              <span class="sw" id="swAlEncender"></span>
-            </div>
-            <div class="interruptor" id="filaActuSola" style="border-bottom:0;margin:8px 0 0;padding-bottom:0">
-              <div><b>Actualizar sola</b><small>Cuando sale una versión nueva, se instala sola en un momento en que nadie está conectado y se vuelve a abrir en segundos. Tu código, contraseña y PCs se mantienen.</small></div>
-              <span class="sw" id="swActuSola"></span>
-            </div>
-          </section>
-      <details class="avanzado" id="detAvanzado"><summary>🛠 Avanzado <small>control total, relevo para redes difíciles y actividad</small></summary>
-        <div class="colus">
-          <div class="col"><section class="tarjeta">
-            <div class="titulo">Control total · apps de administrador</div>
-            <div style="color:var(--suave);font-size:12.5px;margin:-2px 0 10px">¿Un aviso de “¿Permitir que esta app haga cambios?” o una app de administrador te deja atascado desde la laptop? El ayudante puede presionar esos botones a distancia.</div>
-            <div class="interruptor" style="cursor:default">
-              <div><b>Ayudante de control total</b><small id="ayuTxt">…</small></div>
-              <button class="btn chico" id="bAyuInstalar">Instalar</button>
-              <span class="pill ok oculto" id="ayuOk">Activo</span>
-            </div>
-            <div class="errorbox oculto" id="ayuError" style="margin:0 0 10px"></div>
-            <div class="interruptor" id="filaUAC" style="border-bottom:0;margin-bottom:0;padding-bottom:4px">
-              <div><b>Avisos de permiso visibles a distancia</b><small>El aviso sale en la pantalla normal (no en la protegida), así lo ves y lo aceptas desde la laptop. El ayudante lo activa solo.</small></div>
-              <span class="sw" id="swUAC"></span>
-            </div>
-            <details style="margin-top:6px"><summary>¿Qué instala?</summary>
-              <div style="color:var(--suave);font-size:12px;line-height:1.55;margin-top:6px">Un programa pequeño en <b>Archivos de programa\RemotoPC</b> con el permiso “uiAccess” de Windows (el mismo del teclado en pantalla). Windows exige que esté firmado, así que se crea un certificado <b>solo para esta PC</b> (su clave no se puede exportar). Con “Quitar” se borran el programa y el certificado.
-                <div style="margin-top:8px"><button class="btn peligro chico oculto" id="bAyuQuitar">Quitar ayudante</button></div></div>
-            </details>
-          </section></div>
-          <div class="col"><section class="tarjeta" id="tRelevo">
-            <div class="titulo">Relevo para redes difíciles · gratis</div>
-            <div class="inet-estado" style="margin-top:0"><i id="relPunto"></i><span id="relTexto">…</span></div>
-            <div class="oculto" id="relUso" style="margin-top:8px">
-              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--suave)"><span>Usado este mes por el relevo</span><b id="relUsoTxt">0 GB</b></div>
-              <div style="height:6px;border-radius:4px;background:var(--panel2);margin-top:5px;overflow:hidden"><div id="relUsoBarra" style="height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#4c8dff)"></div></div>
-              <small style="color:var(--tenue);font-size:11.5px">Cloudflare regala 1.000 GB al mes. Al llegar a 900 GB, RemotoPC deja de usarlo hasta el mes siguiente: nunca te cobran.</small>
-            </div>
-            <details class="qr-local"><summary>¿Para qué sirve?</summary>
-              <div style="color:var(--suave);font-size:12.5px;margin-top:6px;line-height:1.5">
-                Algunas redes (sobre todo <b>datos móviles</b>) no dejan conexión directa: se queda en “Abriendo camino…” y falla.
-                Con el relevo, en esos casos el video pasa por un servidor intermedio. Si hay camino directo, se sigue usando el directo. En la laptop no se instala nada.
-              </div></details>
-            <details class="qr-local" id="relDetallesE"><summary>Configurar con ExpressTURN (1 TB gratis, sin tarjeta, servidores lejos)</summary>
-              <ol style="color:var(--suave);font-size:12.5px;line-height:1.6;padding-left:18px;margin:8px 0">
-                <li>Crea una cuenta gratis en <b>expressturn.com</b> (solo correo).</li>
-                <li>En su panel aparecen tus datos de TURN: <b>servidor</b>, <b>usuario</b> y <b>contraseña</b>.</li>
-                <li>Pégalos aquí y toca “Probar y guardar”.</li>
-              </ol>
-              <label class="campo">Servidor</label>
-              <input type="text" id="relEServ" autocomplete="off" spellcheck="false" placeholder="relay1.expressturn.com">
-              <div class="dos-campos">
-                <div><label class="campo">Usuario</label><input type="text" id="relEUsu" autocomplete="off" spellcheck="false"></div>
-                <div><label class="campo">Contraseña</label><input type="password" id="relEClave" autocomplete="off" spellcheck="false"></div>
-              </div>
-              <div class="qr-botones">
-                <button class="btn chico" id="relEGuardar">Probar y guardar</button>
-                <button class="btn sec chico oculto" id="relEQuitar">Quitar</button>
-              </div>
-            </details>
-            <details class="qr-local" id="relDetalles"><summary>Configurar con Cloudflare (relevo en Lima, 1.000 GB gratis al mes) · recomendado</summary>
-              <ol style="color:var(--suave);font-size:12.5px;line-height:1.6;padding-left:18px;margin:8px 0">
-                <li>Crea una cuenta gratis en <b>dash.cloudflare.com</b>.</li>
-                <li>Menú <b>Realtime</b> (o “Calls”) → <b>TURN Server</b> → <b>Create</b>.</li>
-                <li>Copia el <b>Turn Token ID</b> y el <b>API Token</b> y pégalos aquí.</li>
-              </ol>
-              <label class="campo">Turn Token ID</label>
-              <input type="text" id="relID" autocomplete="off" spellcheck="false" placeholder="Ej.: 1a2b3c4d…">
-              <label class="campo">API Token</label>
-              <input type="password" id="relToken" autocomplete="off" spellcheck="false" placeholder="Se muestra una sola vez en Cloudflare">
-              <div class="qr-botones">
-                <button class="btn chico" id="relGuardar">Probar y guardar</button>
-                <button class="btn sec chico oculto" id="relQuitar">Quitar relevo</button>
-              </div>
-            </details>
-          </section></div>
-          <div class="col"><section class="tarjeta" id="tActividad">
-            <details id="detActividad" style="margin:0"><summary style="margin:0">Actividad (para encontrar fallas)</summary><div class="log" id="log"></div>
-              <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
-                <button class="btn sec chico" id="bReprobar">Volver a probar las formas de captura</button>
-                <small style="color:var(--tenue)">Útil después de actualizar drivers o RemotoPC: busca de nuevo la más rápida.</small>
-              </div>
-              <div style="margin-top:12px">
-                <label class="campo" style="margin-top:0">Forma de captura (si ves tirones, prueba otra y compara)</label>
-                <select id="selCaptura" style="width:100%;padding:9px 10px;border-radius:10px;background:var(--panel2);color:inherit;border:1px solid var(--borde2)"></select>
-                <small style="color:var(--tenue)">Se usa desde la próxima conexión. Para AMD suele ir mejor “copia rápida”.</small>
-              </div></details>
-          </section></div>
-        </div>
-      </details>
+      </section>
+      <div class="pie-esta"><button class="btn sec chico" id="bAjustes">⚙ Ajustes</button><small>Internet, versión, abrir al encender, control total y relevo</small></div>
     </div>
 
     <div id="modoWeb" class="oculto">
@@ -783,9 +680,8 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
 <!-- Formulario de PC -->
 <div class="fondo-modal oculto" id="modalCel">
   <div class="modal" style="max-width:560px">
-    <h3>📱 Agregar un celular Android</h3>
+    <h3 class="tit-x">📱 Agregar un celular Android<button class="x" id="cerrarCel" title="Cerrar">✕</button></h3>
     <div id="celPasos">Cargando…</div>
-    <div class="acciones"><button class="btn sec" id="cerrarCel">Cerrar</button></div>
   </div>
 </div>
 <div id="celVisor" class="oculto">
@@ -885,6 +781,152 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
 
 
 <!-- Guía de uso -->
+<div class="fondo-modal oculto" id="modalQR">
+  <div class="modal" style="max-width:580px">
+    <h3 class="tit-x">📱 Entrar desde el celular<button class="x" data-cerrar="modalQR" title="Cerrar">✕</button></h3>
+    <div class="guia-tabs" id="qrTabs"><button data-q="inet" class="sel">🌎 Con datos o desde fuera</button><button data-q="local">🏠 En el mismo WiFi</button></div>
+    <div class="q-pane sel" data-q="inet">
+      <div class="qr-inet" id="qrInetFila">
+              <div class="qr-marco"><div class="qr grande" id="qrInet"></div></div>
+              <div class="qr-inet-txt">
+                <b>📱 Escanéalo con el celular</b>
+                <small>Se abre <b>RemotoPC web</b> con esta PC ya agregada: solo pones la contraseña. Con WiFi o con datos, desde donde estés.</small>
+                <div class="qr-botones">
+                  <button class="btn sec chico" id="copiarEnlace">Copiar enlace</button>
+                  <button class="btn sec chico" id="abrirEnlace">Abrir página</button>
+                </div>
+              </div>
+            </div>
+      <div class="gnota oculto" id="qrInetApagado">Para usar este QR enciende <b>Permitir conexiones por internet</b> en <b>⚙ Ajustes</b>.</div>
+    </div>
+    <div class="q-pane" data-q="local">
+      <div class="qr-fila" style="border-top:0;margin-top:6px;padding-top:4px">
+        <div class="qr" id="qr"></div>
+        <div><small>Escanéalo con la cámara (conectado al mismo WiFi) y se abre RemotoPC en el navegador, sin pasar por internet. Solo te pedirá la contraseña.</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="fondo-modal oculto" id="modalAjustes">
+  <div class="modal ajustes">
+    <h3 class="tit-x">⚙ Ajustes<button class="x" data-cerrar="modalAjustes" title="Cerrar">✕</button></h3>
+    <div class="guia-tabs" id="ajTabs">
+      <button data-a="general" class="sel">General</button><button data-a="control">Control total</button><button data-a="relevo">Relevo</button><button data-a="red">Red y actividad</button>
+    </div>
+    <div class="a-pane sel" data-a="general">
+      <section class="tarjeta"><div class="titulo">Conexión por internet</div>
+        <div class="interruptor" id="filaInternet" style="border-bottom:0;margin:0;padding-bottom:0">
+              <div><b>Permitir conexiones por internet</b><small>Con el código y la contraseña entras desde otra casa, el celular con datos u otro país. Todo va cifrado con tu contraseña.</small></div>
+              <span class="sw" id="swInternet"></span>
+            </div>
+      </section>
+      <section class="tarjeta" id="tActualizar">
+            <div class="titulo">Versión y arranque</div>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+              <div style="flex:1;min-width:200px"><b id="actuVersion">Versión</b><small id="actuTxt" style="display:block;color:var(--suave)"></small></div>
+              <button class="btn sec chico" id="bActuBuscar">Buscar ahora</button>
+              <button class="btn chico oculto" id="bActuAhora">Actualizar ahora</button>
+            </div>
+            <div class="interruptor oculto" id="filaAlEncender" style="margin:8px 0 0">
+              <div><b>Abrir al encender la PC</b><small>Cuando la PC se reinicia o se enciende, RemotoPC se abre solo al entrar a tu usuario de Windows y queda listo para que te conectes.</small></div>
+              <span class="sw" id="swAlEncender"></span>
+            </div>
+            <div class="interruptor" id="filaActuSola" style="border-bottom:0;margin:8px 0 0;padding-bottom:0">
+              <div><b>Actualizar sola</b><small>Cuando sale una versión nueva, se instala sola en un momento en que nadie está conectado y se vuelve a abrir en segundos. Tu código, contraseña y PCs se mantienen.</small></div>
+              <span class="sw" id="swActuSola"></span>
+            </div>
+          </section>
+    </div>
+    <div class="a-pane" data-a="control">
+      <section class="tarjeta">
+            <div class="titulo">Control total · apps de administrador</div>
+            <div style="color:var(--suave);font-size:12.5px;margin:-2px 0 10px">¿Un aviso de “¿Permitir que esta app haga cambios?” o una app de administrador te deja atascado desde la laptop? El ayudante puede presionar esos botones a distancia.</div>
+            <div class="interruptor" style="cursor:default">
+              <div><b>Ayudante de control total</b><small id="ayuTxt">…</small></div>
+              <button class="btn chico" id="bAyuInstalar">Instalar</button>
+              <span class="pill ok oculto" id="ayuOk">Activo</span>
+            </div>
+            <div class="errorbox oculto" id="ayuError" style="margin:0 0 10px"></div>
+            <div class="interruptor" id="filaUAC" style="border-bottom:0;margin-bottom:0;padding-bottom:4px">
+              <div><b>Avisos de permiso visibles a distancia</b><small>El aviso sale en la pantalla normal (no en la protegida), así lo ves y lo aceptas desde la laptop. El ayudante lo activa solo.</small></div>
+              <span class="sw" id="swUAC"></span>
+            </div>
+            <details style="margin-top:6px"><summary>¿Qué instala?</summary>
+              <div style="color:var(--suave);font-size:12px;line-height:1.55;margin-top:6px">Un programa pequeño en <b>Archivos de programa\RemotoPC</b> con el permiso “uiAccess” de Windows (el mismo del teclado en pantalla). Windows exige que esté firmado, así que se crea un certificado <b>solo para esta PC</b> (su clave no se puede exportar). Con “Quitar” se borran el programa y el certificado.
+                <div style="margin-top:8px"><button class="btn peligro chico oculto" id="bAyuQuitar">Quitar ayudante</button></div></div>
+            </details>
+          </section>
+    </div>
+    <div class="a-pane" data-a="relevo">
+      <section class="tarjeta" id="tRelevo">
+            <div class="titulo">Relevo para redes difíciles · gratis</div>
+            <div class="inet-estado" style="margin-top:0"><i id="relPunto"></i><span id="relTexto">…</span></div>
+            <div class="oculto" id="relUso" style="margin-top:8px">
+              <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--suave)"><span>Usado este mes por el relevo</span><b id="relUsoTxt">0 GB</b></div>
+              <div style="height:6px;border-radius:4px;background:var(--panel2);margin-top:5px;overflow:hidden"><div id="relUsoBarra" style="height:100%;width:0;background:linear-gradient(90deg,#2dd4bf,#4c8dff)"></div></div>
+              <small style="color:var(--tenue);font-size:11.5px">Cloudflare regala 1.000 GB al mes. Al llegar a 900 GB, RemotoPC deja de usarlo hasta el mes siguiente: nunca te cobran.</small>
+            </div>
+            <details class="qr-local"><summary>¿Para qué sirve?</summary>
+              <div style="color:var(--suave);font-size:12.5px;margin-top:6px;line-height:1.5">
+                Algunas redes (sobre todo <b>datos móviles</b>) no dejan conexión directa: se queda en “Abriendo camino…” y falla.
+                Con el relevo, en esos casos el video pasa por un servidor intermedio. Si hay camino directo, se sigue usando el directo. En la laptop no se instala nada.
+              </div></details>
+            <details class="qr-local" id="relDetallesE"><summary>Configurar con ExpressTURN (1 TB gratis, sin tarjeta, servidores lejos)</summary>
+              <ol style="color:var(--suave);font-size:12.5px;line-height:1.6;padding-left:18px;margin:8px 0">
+                <li>Crea una cuenta gratis en <b>expressturn.com</b> (solo correo).</li>
+                <li>En su panel aparecen tus datos de TURN: <b>servidor</b>, <b>usuario</b> y <b>contraseña</b>.</li>
+                <li>Pégalos aquí y toca “Probar y guardar”.</li>
+              </ol>
+              <label class="campo">Servidor</label>
+              <input type="text" id="relEServ" autocomplete="off" spellcheck="false" placeholder="relay1.expressturn.com">
+              <div class="dos-campos">
+                <div><label class="campo">Usuario</label><input type="text" id="relEUsu" autocomplete="off" spellcheck="false"></div>
+                <div><label class="campo">Contraseña</label><input type="password" id="relEClave" autocomplete="off" spellcheck="false"></div>
+              </div>
+              <div class="qr-botones">
+                <button class="btn chico" id="relEGuardar">Probar y guardar</button>
+                <button class="btn sec chico oculto" id="relEQuitar">Quitar</button>
+              </div>
+            </details>
+            <details class="qr-local" id="relDetalles"><summary>Configurar con Cloudflare (relevo en Lima, 1.000 GB gratis al mes) · recomendado</summary>
+              <ol style="color:var(--suave);font-size:12.5px;line-height:1.6;padding-left:18px;margin:8px 0">
+                <li>Crea una cuenta gratis en <b>dash.cloudflare.com</b>.</li>
+                <li>Menú <b>Realtime</b> (o “Calls”) → <b>TURN Server</b> → <b>Create</b>.</li>
+                <li>Copia el <b>Turn Token ID</b> y el <b>API Token</b> y pégalos aquí.</li>
+              </ol>
+              <label class="campo">Turn Token ID</label>
+              <input type="text" id="relID" autocomplete="off" spellcheck="false" placeholder="Ej.: 1a2b3c4d…">
+              <label class="campo">API Token</label>
+              <input type="password" id="relToken" autocomplete="off" spellcheck="false" placeholder="Se muestra una sola vez en Cloudflare">
+              <div class="qr-botones">
+                <button class="btn chico" id="relGuardar">Probar y guardar</button>
+                <button class="btn sec chico oculto" id="relQuitar">Quitar relevo</button>
+              </div>
+            </details>
+          </section>
+    </div>
+    <div class="a-pane" data-a="red">
+      <section class="tarjeta"><div class="titulo">Direcciones de esta PC</div>
+        <div style="color:var(--suave);font-size:12.5px">La principal sale en la pantalla de Esta PC. Si tienes más de una red (WiFi y cable, VPN…), aquí están las otras.</div>
+        <details id="otras"><summary id="otrasTitulo">Otras direcciones</summary><div id="listaOtras" style="margin-top:6px"></div></details>
+      </section>
+      <section class="tarjeta" id="tActividad">
+            <div id="detActividad"><div class="titulo">Actividad (para encontrar fallas)</div><div class="log" id="log"></div>
+              <div style="display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap">
+                <button class="btn sec chico" id="bReprobar">Volver a probar las formas de captura</button>
+                <small style="color:var(--tenue)">Útil después de actualizar drivers o RemotoPC: busca de nuevo la más rápida.</small>
+              </div>
+              <div style="margin-top:12px">
+                <label class="campo" style="margin-top:0">Forma de captura (si ves tirones, prueba otra y compara)</label>
+                <select id="selCaptura" style="width:100%;padding:9px 10px;border-radius:10px;background:var(--panel2);color:inherit;border:1px solid var(--borde2)"></select>
+                <small style="color:var(--tenue)">Se usa desde la próxima conexión. Para AMD suele ir mejor “copia rápida”.</small>
+              </div></div>
+          </section>
+    </div>
+  </div>
+</div>
+
 <div class="fondo-modal oculto" id="modalGuia">
   <div class="modal guia">
     <div style="display:flex;gap:14px;align-items:center">
@@ -920,7 +962,7 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
       <p>Si la laptop (o el celular) y la PC están en <b>la misma casa</b>, en el mismo WiFi o router, la conexión va directa: es la más rápida.</p>
       <ol class="gpasos">
         <li>En la PC: <b>Esta PC</b> → <b>Compartir</b> encendido.</li>
-        <li>Copia la <b>Dirección en tu red</b> (por ejemplo <b>192.168.18.28:8787</b>) y la <b>Contraseña</b>.</li>
+        <li>Copia la dirección de <b>¿En la misma casa?</b> (por ejemplo <b>192.168.18.28:8787</b>) y la <b>Contraseña</b>.</li>
         <li>En la laptop: <b>Mis PCs</b> → <b>Agregar PC</b> → pega la dirección en <b>Dirección en tu red</b> y la contraseña → <b>Guardar</b> → <b>Conectar</b>.</li>
       </ol>
       <div class="gnota">💡 Para jugar: la PC con <b>cable de red</b> y la calidad <b>Alta</b> o <b>Fluido</b>. Por WiFi, <b>Equilibrado</b>.</div>
@@ -929,18 +971,18 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
     <div class="guia-pane" data-g="lejos">
       <p>Desde <b>otra casa, otra ciudad u otro país</b>, o con los <b>datos del celular</b>, se usa el <b>código de internet</b>. No hay que abrir puertos ni usar VPN.</p>
       <ol class="gpasos">
-        <li>En la PC: <b>Esta PC</b> → <b>Compartir</b> encendido y <b>Permitir conexiones por internet</b> encendido.</li>
+        <li>En la PC: <b>Esta PC</b> → <b>Compartir</b> encendido. Debajo del código debe decir «Lista para recibir conexiones desde cualquier lugar».</li>
         <li>Copia el <b>Código de internet</b> (9 números, por ejemplo 835 477 174) y la <b>Contraseña</b>.</li>
         <li>En la otra laptop (con RemotoPC instalado): <b>Mis PCs</b> → <b>Agregar PC</b> → pega el código y la contraseña → <b>Conectar</b>.</li>
       </ol>
-      <div class="gnota">🛰 Si se queda en «Abriendo camino…», activa el <b>relevo</b> en la PC: <b>Esta PC → Avanzado → Relevo</b> (Cloudflare, gratis). El video pasa por un servidor solo cuando no hay camino directo.</div>
+      <div class="gnota">🛰 Si se queda en «Abriendo camino…», activa el <b>relevo</b> en la PC: <b>Esta PC → ⚙ Ajustes → Relevo</b> (Cloudflare, gratis). El video pasa por un servidor solo cuando no hay camino directo.</div>
       <div class="gnota">🐢 Desde muy lejos (por ejemplo otra ciudad con otra compañía de internet) el ping sube. Si se traba, baja la calidad a <b>Equilibrado</b> o <b>Ahorro</b> en la burbuja.</div>
     </div>
 
     <div class="guia-pane" data-g="cel">
       <p>Para manejar la PC desde el celular hay dos formas:</p>
       <ol class="gpasos">
-        <li><b>Rápida:</b> escanea el <b>QR</b> de <b>Esta PC</b> con la cámara. Se abre RemotoPC web con la PC ya agregada: solo pones la contraseña. Funciona con WiFi o con datos.</li>
+        <li><b>Rápida:</b> en <b>Esta PC</b> toca <b>Desde el celular</b> y escanea el <b>QR</b> con la cámara. Se abre RemotoPC web con la PC ya agregada: solo pones la contraseña. Funciona con WiFi o con datos.</li>
         <li><b>App Android (sin límites, recomendada):</b> en el celular, abre <b>github.com/Pierovilla12/remotepc/releases</b>, baja <b>RemotoPC-android.apk</b> e instálalo. Agrega tu PC con el código y la contraseña.</li>
         <li>Conectado: toca la <b>burbuja</b> para el menú. <b>🎮 Modo mando</b> pone botones en pantalla para jugar (teclas o mando Xbox). En la burbuja cambias la <b>velocidad de la cámara</b> y con <b>✎ Mover botones</b> los acomodas.</li>
       </ol>
@@ -977,9 +1019,9 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
 
     <div class="guia-pane" data-g="problemas">
       <div class="gprob">
-        <div><b>Se queda en «Abriendo camino…»</b>Activa el relevo en la PC: <b>Esta PC → Avanzado → Relevo</b>. Revisa que «Permitir conexiones por internet» esté encendido.</div>
+        <div><b>Se queda en «Abriendo camino…»</b>Activa el relevo en la PC: <b>Esta PC → ⚙ Ajustes → Relevo</b>. Revisa también en <b>⚙ Ajustes</b> que «Permitir conexiones por internet» esté encendido.</div>
         <div><b>La imagen se traba o se congela</b>Baja la calidad en la burbuja (Equilibrado o Ahorro). Si puedes, usa cable en la PC. En el celular, la app ya ajusta sola los FPS.</div>
-        <div><b>Un aviso «¿Permitir cambios?» me deja atascado</b>En la PC: <b>Esta PC → Avanzado → Control total → Instalar</b> (una vez).</div>
+        <div><b>Un aviso «¿Permitir cambios?» me deja atascado</b>En la PC: <b>Esta PC → ⚙ Ajustes → Control total → Instalar</b> (una vez).</div>
         <div><b>Se reinició la PC y no puedo entrar</b>RemotoPC se abre solo al encender (Ajustes). Si Windows pide contraseña al iniciar, activa el inicio de sesión automático con <b>netplwiz</b>.</div>
         <div><b>El celular no aparece al agregarlo</b>Usa «Escríbelo a mano». Si el Firewall pregunta por <b>adb</b>, permítelo.</div>
         <div><b>Veo el celular pero no puedo tocar (Xiaomi/POCO)</b>Activa <b>Depuración USB (ajustes de seguridad)</b> y reinicia el celular. Vale también por WiFi.</div>
@@ -2629,6 +2671,7 @@ function dibujarHost(e){
   }
   const enlace = enlaceWeb(e);
   $("qrInetFila").classList.toggle("oculto", !e.internet || !enlace);
+  $("qrInetApagado").classList.toggle("oculto", !!(e.internet && enlace));
   if(enlace && e.internet) dibujarQR(enlace, $("qrInet"), true);
   $("swInternet").classList.toggle("on", !!e.internet);
   {
@@ -2874,6 +2917,18 @@ function pestanaGuia(g){
 $("guiaTabs").addEventListener("click", e => { const b = e.target.closest("button[data-g]"); if(b) pestanaGuia(b.dataset.g); });
 document.querySelector('.guia-pane[data-g="empezar"]').addEventListener("click", e => { const b = e.target.closest("button[data-ir]"); if(b) pestanaGuia(b.dataset.ir); });
 $("bGuiaEsta").onclick = () => { abrirGuia(); pestanaGuia("empezar"); };
+// v0.46: ventanas de QR y Ajustes
+document.querySelectorAll("[data-cerrar]").forEach(b => b.onclick = () => $(b.dataset.cerrar).classList.add("oculto"));
+["modalQR", "modalAjustes"].forEach(id => $(id).addEventListener("mousedown", e => { if(e.target === $(id)) $(id).classList.add("oculto"); }));
+function pestanas(cont, attr, pane){
+  $(cont).addEventListener("click", e => { const b = e.target.closest(`button[data-${attr}]`); if(!b) return;
+    $(cont).querySelectorAll("button").forEach(x => x.classList.toggle("sel", x === b));
+    document.querySelectorAll(pane).forEach(p => p.classList.toggle("sel", p.dataset[attr] === b.dataset[attr])); });
+}
+pestanas("qrTabs", "q", ".q-pane"); pestanas("ajTabs", "a", ".a-pane");
+$("bAbrirQR").onclick = () => $("modalQR").classList.remove("oculto");
+$("bAjustes").onclick = () => $("modalAjustes").classList.remove("oculto");
+
 
 
 // ================= Conexión por internet desde el navegador =================
