@@ -446,6 +446,32 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
 .pbm-vel button.sel{background:#4c8dff;border-color:#4c8dff;color:#fff;font-weight:700}
 .pbm-acc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 #mandoPerfiles hr{border:0;border-top:1px solid var(--borde);margin:4px 0}
+
+  /* Celulares */
+  #celSeccion{margin-top:26px}
+  .cel-cab{display:flex;align-items:center;gap:12px;margin:0 2px 12px;flex-wrap:wrap}
+  .cel-cab h2{margin:0;font-size:18px}
+  .cel-cab span{color:var(--suave);font-size:12.5px;flex:1}
+  .cel-vacio{grid-column:1/-1;padding:16px;border:1px dashed var(--borde2);border-radius:14px;color:var(--suave);display:flex;gap:12px;align-items:center;flex-wrap:wrap;line-height:1.5}
+  .cel-pasos{padding-left:20px;line-height:1.55;color:var(--texto);font-size:13px}
+  .cel-pasos li{margin-bottom:8px}
+  .cel-encontrados{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+  .cel-vin{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .cel-vin span{flex:1;min-width:150px}
+  .cel-vin input{width:110px;flex:none}
+  .cel-vin input#celManualDir{flex:1;width:auto;min-width:180px}
+  .cel-buscando{padding:12px;border-radius:12px;background:var(--panel2);color:var(--suave);font-size:12.5px}
+  .cel-manual{margin-top:8px;font-size:12.5px;color:var(--suave)}
+  .cel-manual summary{cursor:pointer;color:var(--texto);margin-bottom:6px}
+  #celVisor{position:fixed;inset:0;z-index:60;background:#05070a;display:flex;flex-direction:column}
+  #celBarra{display:flex;gap:6px;align-items:center;padding:6px 10px;background:#0f141c;border-bottom:1px solid var(--borde);color:var(--texto);font-size:13px;flex-wrap:wrap}
+  #celBarra #celStats{color:var(--suave);font-size:12px;margin-left:8px}
+  #celBarra button,#celBarra select{background:#1d2635;border:1px solid var(--borde2);color:var(--texto);border-radius:8px;padding:5px 9px;font-size:14px;cursor:pointer}
+  #celBarra select{font-size:12.5px}
+  #celBarra button.on{background:#4c8dff;border-color:#4c8dff}
+  #celZona{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}
+  #celCanvas{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;touch-action:none;background:#000}
+  #celMsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--texto);background:rgba(5,7,10,.75);font-size:14px;padding:20px}
 </style>
 </head>
 <body>
@@ -478,6 +504,10 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
     <div id="modoApp" class="oculto">
       <div class="hero" id="heroMis"><h1 id="saludo">Hola</h1><p id="saludoSub"></p></div>
       <div class="rejilla" id="lista"></div>
+      <section id="celSeccion" class="oculto">
+        <div class="cel-cab"><h2>📱 Celulares</h2><span>Maneja tu Android desde esta PC, también para jugar</span><button class="btn sec chico" id="bAgregarCel">＋ Agregar celular</button></div>
+        <div class="rejilla" id="celLista"></div>
+      </section>
       <div class="pie" id="pie"></div>
     </div>
 
@@ -689,6 +719,25 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
 </div>
 
 <!-- Formulario de PC -->
+<div class="fondo-modal oculto" id="modalCel">
+  <div class="modal" style="max-width:560px">
+    <h3>📱 Agregar un celular Android</h3>
+    <div id="celPasos">Cargando…</div>
+    <div class="acciones"><button class="btn sec" id="cerrarCel">Cerrar</button></div>
+  </div>
+</div>
+<div id="celVisor" class="oculto">
+  <div id="celBarra">
+    <b id="celNombre">Celular</b><span id="celStats"></span><span style="flex:1"></span>
+    <select id="celCalidad" title="Calidad"><option value="rapida">Rápida · 1280</option><option value="alta" selected>Alta · 1920</option><option value="nativa">Nativa</option></select>
+    <select id="celFps" title="Cuadros por segundo"><option value="60" selected>60 FPS</option><option value="90">90 FPS</option><option value="120">120 FPS</option><option value="30">30 FPS</option></select>
+    <button data-k="atras" title="Atrás (clic derecho)">◀</button><button data-k="inicio" title="Inicio (clic de la rueda)">⬤</button><button data-k="recientes" title="Apps recientes">▢</button>
+    <button data-k="volmenos" title="Bajar volumen">🔉</button><button data-k="volmas" title="Subir volumen">🔊</button><button data-k="power" title="Botón de encendido">⏻</button>
+    <button id="celPantalla" title="Apagar la pantalla del celular: sigue funcionando y ahorra batería">🌙</button>
+    <button id="celSonido" title="Sonido">🔈</button><button id="celCompleta" title="Pantalla completa (F11)">⛶</button><button id="celCerrar" title="Cerrar">✕</button>
+  </div>
+  <div id="celZona"><canvas id="celCanvas" width="360" height="640"></canvas><div id="celMsg" class="oculto"></div></div>
+</div>
 <div class="fondo-modal oculto" id="formPC">
   <div class="modal">
     <h3 id="formTitulo">Agregar PC</h3>
@@ -3572,6 +3621,372 @@ if(esAndroid){
     return false;
   };
 }
+
+// ================= Celulares Android desde esta PC =================
+// La PC muestra y maneja un celular Android (y sirve para jugar). El motor de
+// scrcpy corre en el celular; aquí se decodifica el video por la gráfica
+// (WebCodecs), suena el audio y se mandan los toques y teclas.
+const celOn = esApp && typeof TOKEN !== "undefined" && !!TOKEN;
+let celEst = null, celSerie = "", celWs = null, celDec = null, celCfg = null, celClave = true;
+let celAncho = 0, celAlto = 0, celAud = null, celAC = null, celProx = 0, celMudo = false, celPantallaOff = false;
+let celCuadros = 0, celBytes = 0, celNombre = "";
+const celCanvas = $("celCanvas"), celCtx = celCanvas.getContext("2d", {alpha: false, desynchronized: true});
+
+async function celRefrescar(){
+  if(!celOn) return;
+  try{ celEst = await apiLocal("cel/estado"); }catch(e){ return; }
+  pintarCelulares();
+  if(!$("modalCel").classList.contains("oculto")) pintarAsistenteCel();
+}
+setInterval(() => {
+  if(!celOn || celWs || document.hidden) return;
+  const asistente = !$("modalCel").classList.contains("oculto");
+  const enMis = !$("modoApp").classList.contains("oculto");
+  if(asistente || enMis) celRefrescar();
+}, 2000);
+
+const textoEstadoCel = e => e === "device" ? "Listo" : e === "unauthorized" ? "Acepta el aviso en el celular" : "Desconectado";
+function pintarCelulares(){
+  $("celSeccion").classList.remove("oculto");
+  const l = $("celLista");
+  if(!celEst || !celEst.herramientas){
+    l.innerHTML = `<div class="cel-vacio">Maneja tu <b>celular Android</b> desde esta PC: la pantalla en grande, el mouse y el teclado, y para jugar. Sin instalar nada en el celular. <button class="btn chico" data-agregar="1">Empezar</button></div>`;
+    return;
+  }
+  const cels = celEst.celulares || [];
+  if(!cels.length){
+    l.innerHTML = `<div class="cel-vacio">Ningún celular conectado. Toca <b>＋ Agregar celular</b> y sigue los pasos (el celular y esta PC en el mismo WiFi, o con cable).</div>`;
+    return;
+  }
+  l.innerHTML = cels.map(c => `<div class="pc cel"><div class="pc-top"><div class="avatar" style="background:linear-gradient(135deg,#22c55e,#0ea5e9)">📱<i class="${c.estado === "device" ? "si" : "no"}"></i></div>
+    <div class="pc-info"><b>${escapar(c.modelo)}</b><small>${c.wifi ? "📶 WiFi" : "🔌 Cable USB"}</small></div>
+    <button class="btn sec icono" data-olvidar="${escapar(c.serie)}" title="Desconectar">✕</button></div>
+    <div class="pc-meta"><span class="pill ${c.estado === "device" ? "ok" : "mal"}">${textoEstadoCel(c.estado)}</span></div>
+    ${c.estado === "device" ? `<button class="btn ir" data-ver="${escapar(c.serie)}" data-nombre="${escapar(c.modelo)}">Ver y manejar →</button>` : ""}
+    ${c.estado === "device" && !c.wifi ? `<button class="btn sec" style="margin-top:6px" data-wifi="${escapar(c.serie)}">📶 Pasar a WiFi (soltar el cable)</button>` : ""}
+  </div>`).join("");
+}
+$("celLista").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.agregar) abrirAsistenteCel();
+  else if(b.dataset.ver) abrirCel(b.dataset.ver, b.dataset.nombre);
+  else if(b.dataset.wifi){ toast("Pasando a WiFi…"); const r = await apiLocal("cel/accion", {accion: "wifi", serie: b.dataset.wifi}).catch(e => ({msg: e.message})); toast(r.msg); celRefrescar(); }
+  else if(b.dataset.olvidar){ await apiLocal("cel/accion", {accion: "olvidar", serie: b.dataset.olvidar}).catch(() => {}); celRefrescar(); }
+});
+$("bAgregarCel").onclick = () => abrirAsistenteCel();
+
+// ---------- Asistente para agregar un celular ----------
+function abrirAsistenteCel(){ $("modalCel").classList.remove("oculto"); pintarAsistenteCel(); celRefrescar(); }
+$("cerrarCel").onclick = () => $("modalCel").classList.add("oculto");
+function pintarAsistenteCel(){
+  const c = $("celPasos");
+  if(!celEst){ c.innerHTML = "Cargando…"; return; }
+  if(!celEst.herramientas){
+    c.innerHTML = `<p>Para manejar celulares, RemotoPC baja una sola vez el motor gratuito de <b>scrcpy</b> (12 MB, código abierto). Se revisa que sea el archivo oficial.</p>
+      ${celEst.error ? `<div class="errorbox">${escapar(celEst.error)}</div>` : ""}
+      <button class="btn" id="celPreparar" ${celEst.preparando ? "disabled" : ""}>${celEst.preparando ? "⏳ Bajando…" : "Preparar"}</button>`;
+    const bp = $("celPreparar"); if(bp) bp.onclick = async () => { await apiLocal("cel/accion", {accion: "preparar"}).catch(() => {}); celRefrescar(); };
+    return;
+  }
+  const vin = celEst.vinculables || [];
+  const ya = c.querySelector("#celManualDir");
+  const manualDir = ya ? ya.value : "", manualCod = ya ? $("celManualCod").value : "";
+  c.innerHTML = `<ol class="cel-pasos">
+    <li><b>Activa las Opciones de desarrollador</b> (una sola vez): Ajustes → Acerca del teléfono → toca <b>7 veces</b> «Versión del SO» (Xiaomi/POCO: «Versión de HyperOS» o «MIUI»; otros: «Número de compilación»).</li>
+    <li>En <b>Ajustes → Opciones adicionales → Opciones de desarrollador</b> activa <b>Depuración inalámbrica</b>. En Xiaomi/POCO/Redmi activa también <b>Depuración USB (ajustes de seguridad)</b>: sin eso los toques no funcionan.</li>
+    <li>Entra a <b>Depuración inalámbrica → Vincular dispositivo con código</b>. Tu celular aparece aquí abajo: escribe el código de 6 dígitos.</li>
+  </ol>
+  <div class="cel-encontrados">${vin.length ? vin.map(v => `<div class="cel-vin"><span>📱 ${escapar(v.dir)}</span><input inputmode="numeric" maxlength="8" placeholder="Código" data-dir="${escapar(v.dir)}"><button class="btn chico" data-vincular="${escapar(v.dir)}">Vincular</button></div>`).join("")
+    : `<div class="cel-buscando">🔎 Buscando celulares en tu WiFi… (deja abierta en el celular la ventana del código; la PC y el celular deben estar en el mismo WiFi)</div>`}</div>
+  <details class="cel-manual"><summary>¿No aparece? Escríbelo a mano</summary>
+    <div class="cel-vin"><input id="celManualDir" placeholder="IP:puerto (ej. 192.168.18.40:37123)" value="${escapar(manualDir)}"><input id="celManualCod" inputmode="numeric" maxlength="8" placeholder="Código" value="${escapar(manualCod)}"><button class="btn chico" id="celManualVin">Vincular</button></div>
+    <small>Si ya lo vinculaste antes, escribe la IP:puerto que sale en «Depuración inalámbrica» (arriba, no la del código) y pulsa <a href="#" id="celManualCon">conectar</a>.</small>
+  </details>
+  <details class="cel-manual"><summary>Android 10 o más viejo (con cable USB)</summary>
+    <small>Activa <b>Depuración USB</b>, conecta el cable y acepta «¿Permitir depuración USB?» en el celular. Aparecerá en la lista; luego puedes pulsar «Pasar a WiFi» y desenchufar el cable.</small>
+  </details>
+  ${(celEst.celulares || []).length ? `<p style="color:var(--ok)">✓ Ya tienes ${(celEst.celulares || []).length} celular(es) en la lista. Puedes cerrar esta ventana.</p>` : ""}`;
+  const vincular = async (dir, cod) => {
+    if(!cod || cod.length < 6){ toast("Escribe el código de 6 dígitos que muestra el celular"); return; }
+    toast("Vinculando…");
+    const r = await apiLocal("cel/accion", {accion: "vincular", dir, codigo: cod}).catch(e => ({ok: false, msg: e.message}));
+    toast(r.ok ? "✓ " + r.msg : "✗ " + r.msg);
+    setTimeout(celRefrescar, 1500); setTimeout(celRefrescar, 4000);
+  };
+  c.querySelectorAll("[data-vincular]").forEach(b => b.onclick = () => vincular(b.dataset.vincular, c.querySelector(`input[data-dir="${b.dataset.vincular}"]`).value.trim()));
+  $("celManualVin").onclick = () => vincular($("celManualDir").value.trim(), $("celManualCod").value.trim());
+  $("celManualCon").onclick = async e => {
+    e.preventDefault();
+    const r = await apiLocal("cel/accion", {accion: "conectar", dir: $("celManualDir").value.trim()}).catch(e => ({ok: false, msg: e.message}));
+    toast(r.ok ? "✓ " + r.msg : "✗ " + r.msg); celRefrescar();
+  };
+}
+
+// ---------- Visor ----------
+function abrirCel(serie, nombre){
+  celSerie = serie; celNombre = nombre || "Celular";
+  $("celNombre").textContent = celNombre;
+  $("celVisor").classList.remove("oculto");
+  try{ if(!celAC) celAC = new AudioContext({latencyHint: "interactive", sampleRate: 48000}); celAC.resume(); }catch(e){}
+  conectarCel();
+}
+function conectarCel(){
+  cerrarWsCel();
+  celMsg("Conectando con el celular…");
+  const q = new URLSearchParams({t: TOKEN, serie: celSerie, calidad: $("celCalidad").value, fps: $("celFps").value, sonido: "1"});
+  const ws = new WebSocket(`ws://${location.host}/api/local/cel/ws?${q}`);
+  ws.binaryType = "arraybuffer";
+  celWs = ws;
+  ws.onmessage = ev => { if(ws === celWs) mensajeCel(new Uint8Array(ev.data)); };
+  ws.onclose = () => {
+    if(ws !== celWs) return;
+    celWs = null;
+    if(!$("celVisor").classList.contains("oculto") && !$("celMsg").dataset.error) celMsg("Se cortó la conexión con el celular.", true);
+  };
+}
+function cerrarWsCel(){
+  const ws = celWs; celWs = null;
+  if(ws) try{ ws.close(); }catch(e){}
+  try{ if(celDec) celDec.close(); }catch(e){} celDec = null; celCfg = null;
+  try{ if(celAud) celAud.close(); }catch(e){} celAud = null;
+}
+function cerrarCel(){
+  if(celPantallaOff) enviarCel(new Uint8Array([10, 1])); // volver a encender la pantalla del celular
+  celPantallaOff = false;
+  setTimeout(cerrarWsCel, 80);
+  $("celVisor").classList.add("oculto");
+  if(enPantallaCompleta) salirPantallaCompleta();
+  celRefrescar();
+}
+function celMsg(t, error){
+  const m = $("celMsg");
+  m.dataset.error = error ? "1" : "";
+  m.innerHTML = t ? `<div>${escapar(t)}${error ? `<br><button class="btn chico" style="margin-top:10px" id="celReintentar">Reintentar</button>` : ""}</div>` : "";
+  m.classList.toggle("oculto", !t);
+  const r = $("celReintentar"); if(r) r.onclick = conectarCel;
+}
+const enviarCel = b => { if(celWs && celWs.readyState === 1) celWs.send(b); };
+
+function mensajeCel(b){
+  const tipo = b[0];
+  if(tipo === 0){
+    const info = JSON.parse(new TextDecoder().decode(b.subarray(1)));
+    if(info.nombre){ celNombre = info.nombre; $("celNombre").textContent = info.nombre; }
+    if(info.motivoSonido) toast(info.motivoSonido);
+  } else if(tipo === 1){
+    const dv = new DataView(b.buffer, b.byteOffset + 1);
+    celAncho = dv.getUint32(0); celAlto = dv.getUint32(4);
+    if(celCanvas.width !== celAncho || celCanvas.height !== celAlto){ celCanvas.width = celAncho; celCanvas.height = celAlto; }
+  } else if(tipo === 2){
+    celBytes += b.length;
+    const flags = b[1], pts = Number(new DataView(b.buffer, b.byteOffset + 2, 8).getBigUint64(0)), datos = b.subarray(10);
+    videoCel(flags, pts, datos);
+  } else if(tipo === 3){
+    const flags = b[1], pts = Number(new DataView(b.buffer, b.byteOffset + 2, 8).getBigUint64(0)), datos = b.subarray(10);
+    sonidoCel(flags, pts, datos);
+  } else if(tipo === 9){
+    celMsg(new TextDecoder().decode(b.subarray(1)), true);
+  }
+}
+
+// Perfil y nivel H.264 a partir del SPS (para decirle a la gráfica qué decodifica).
+function codecDeSps(cfg){
+  for(let i = 0; i + 4 < cfg.length; i++){
+    if(cfg[i] === 0 && cfg[i + 1] === 0 && cfg[i + 2] === 1 && (cfg[i + 3] & 0x1F) === 7){
+      const h = x => x.toString(16).padStart(2, "0");
+      return "avc1." + h(cfg[i + 4]) + h(cfg[i + 5]) + h(cfg[i + 6]);
+    }
+  }
+  return "avc1.42E01F";
+}
+function videoCel(flags, pts, datos){
+  if(flags & 1){ // configuración (SPS/PPS): llega al empezar y al girar
+    celCfg = datos.slice();
+    try{ if(celDec) celDec.close(); }catch(e){}
+    celDec = new VideoDecoder({
+      output: f => pintarCuadroCel(f),
+      error: e => { console.warn("decodificador:", e); celClave = true; },
+    });
+    celDec.configure({codec: codecDeSps(celCfg), optimizeForLatency: true, hardwareAcceleration: "no-preference"});
+    celClave = true;
+    return;
+  }
+  if(!celDec || celDec.state !== "configured") return;
+  const clave = !!(flags & 2);
+  if(celClave && !clave) return;
+  let d = datos;
+  // scrcpy 5.1 ya trae la configuración (SPS) en cada cuadro clave; si no, se agrega.
+  const traeSps = datos.length > 5 && datos[0] === 0 && datos[1] === 0 && ((datos[2] === 1 && (datos[3] & 0x1F) === 7) || (datos[2] === 0 && datos[3] === 1 && (datos[4] & 0x1F) === 7));
+  if(clave && celCfg && !traeSps){ d = new Uint8Array(celCfg.length + datos.length); d.set(celCfg); d.set(datos, celCfg.length); }
+  celClave = false;
+  try{ celDec.decode(new EncodedVideoChunk({type: clave ? "key" : "delta", timestamp: pts, data: d})); }
+  catch(e){ celClave = true; }
+}
+function pintarCuadroCel(f){
+  if(celCanvas.width !== f.displayWidth || celCanvas.height !== f.displayHeight){
+    celCanvas.width = f.displayWidth; celCanvas.height = f.displayHeight;
+    if(!celAncho){ celAncho = f.displayWidth; celAlto = f.displayHeight; }
+  }
+  celCtx.drawImage(f, 0, 0);
+  f.close();
+  celCuadros++;
+  if(!$("celMsg").classList.contains("oculto") && !$("celMsg").dataset.error) celMsg("");
+}
+
+function sonidoCel(flags, pts, datos){
+  if(flags & 1){
+    try{ if(celAud) celAud.close(); }catch(e){}
+    celAud = new AudioDecoder({output: a => sonarCel(a), error: e => console.warn("audio:", e)});
+    celAud.configure({codec: "opus", sampleRate: 48000, numberOfChannels: 2, description: datos.slice()});
+    return;
+  }
+  if(!celAud || celAud.state !== "configured") return;
+  try{ celAud.decode(new EncodedAudioChunk({type: "key", timestamp: pts, data: datos})); }catch(e){}
+}
+function sonarCel(a){
+  if(celMudo || !celAC){ a.close(); return; }
+  const n = a.numberOfFrames, canales = a.numberOfChannels;
+  const buf = celAC.createBuffer(canales, n, a.sampleRate);
+  for(let c = 0; c < canales; c++){
+    const arr = new Float32Array(n);
+    a.copyTo(arr, {planeIndex: c, format: "f32-planar"});
+    buf.copyToChannel(arr, c);
+  }
+  a.close();
+  // Poco colchón (40 ms) para que el sonido vaya junto con la imagen.
+  const ahora = celAC.currentTime;
+  if(celProx < ahora + 0.01 || celProx > ahora + 0.2) celProx = ahora + 0.04;
+  const src = celAC.createBufferSource();
+  src.buffer = buf; src.connect(celAC.destination); src.start(celProx);
+  celProx += buf.duration;
+}
+
+setInterval(() => {
+  if(!celWs) return;
+  $("celStats").textContent = `${celCuadros} FPS · ${(celBytes * 8 / 1e6).toFixed(1)} Mbps` + (celAncho ? ` · ${celAncho}×${celAlto}` : "");
+  celCuadros = 0; celBytes = 0;
+}, 1000);
+
+// ---------- Mouse, toques y teclas → celular ----------
+function posCel(e){
+  const r = celCanvas.getBoundingClientRect();
+  const x = Math.round((e.clientX - r.left) / r.width * celAncho), y = Math.round((e.clientY - r.top) / r.height * celAlto);
+  return [Math.max(0, Math.min(celAncho - 1, x)), Math.max(0, Math.min(celAlto - 1, y))];
+}
+// Toque: tipo 2, acción (0 abajo, 1 arriba, 2 mueve), dedo, x, y, ancho, alto, presión, botones.
+function toqueCel(accion, dedo, x, y){
+  const b = new ArrayBuffer(32), v = new DataView(b);
+  v.setUint8(0, 2); v.setUint8(1, accion); v.setBigInt64(2, BigInt(dedo));
+  v.setInt32(10, x); v.setInt32(14, y); v.setUint16(18, celAncho); v.setUint16(20, celAlto);
+  v.setUint16(22, accion === 1 ? 0 : 0xFFFF); v.setInt32(24, 0); v.setInt32(28, 0);
+  enviarCel(b);
+}
+function teclaCel(codigo, abajo, meta){
+  const b = new ArrayBuffer(14), v = new DataView(b);
+  v.setUint8(0, 0); v.setUint8(1, abajo ? 0 : 1); v.setInt32(2, codigo); v.setInt32(6, 0); v.setInt32(10, meta || 0);
+  enviarCel(b);
+}
+function pulsarCel(codigo){ teclaCel(codigo, true); teclaCel(codigo, false); }
+function atrasCel(abajo){ enviarCel(new Uint8Array([4, abajo ? 0 : 1])); }
+function textoCel(t){
+  const u = new TextEncoder().encode(t), b = new Uint8Array(5 + u.length);
+  new DataView(b.buffer).setUint32(1, u.length); b[0] = 1; b.set(u, 5);
+  enviarCel(b);
+}
+const DEDO_MOUSE = -2; // "dedo genérico": el celular lo ve como un toque, no como mouse
+celCanvas.addEventListener("contextmenu", e => e.preventDefault());
+celCanvas.addEventListener("pointerdown", e => {
+  if(!celAncho) return;
+  e.preventDefault();
+  if(e.pointerType === "mouse" && e.button === 2){ atrasCel(true); return; }
+  if(e.pointerType === "mouse" && e.button === 1){ pulsarCel(3); return; }
+  try{ celCanvas.setPointerCapture(e.pointerId); }catch(_){}
+  const [x, y] = posCel(e);
+  toqueCel(0, e.pointerType === "mouse" ? DEDO_MOUSE : e.pointerId + 1, x, y);
+});
+celCanvas.addEventListener("pointermove", e => {
+  if(!celAncho || !e.buttons || (e.pointerType === "mouse" && !(e.buttons & 1))) return;
+  const [x, y] = posCel(e);
+  toqueCel(2, e.pointerType === "mouse" ? DEDO_MOUSE : e.pointerId + 1, x, y);
+});
+const finToqueCel = e => {
+  if(!celAncho) return;
+  if(e.pointerType === "mouse" && e.button === 2){ atrasCel(false); return; }
+  if(e.pointerType === "mouse" && e.button !== 0) return;
+  const [x, y] = posCel(e);
+  toqueCel(1, e.pointerType === "mouse" ? DEDO_MOUSE : e.pointerId + 1, x, y);
+};
+celCanvas.addEventListener("pointerup", finToqueCel);
+celCanvas.addEventListener("pointercancel", finToqueCel);
+celCanvas.addEventListener("wheel", e => {
+  if(!celAncho) return;
+  e.preventDefault();
+  const [x, y] = posCel(e);
+  const b = new ArrayBuffer(21), v = new DataView(b);
+  const a16 = val => Math.max(-32768, Math.min(32767, Math.round(val / 16 * 32768)));
+  v.setUint8(0, 3); v.setInt32(1, x); v.setInt32(5, y); v.setUint16(9, celAncho); v.setUint16(11, celAlto);
+  v.setInt16(13, a16(-Math.sign(e.deltaX) * Math.min(4, Math.abs(e.deltaX) / 50)));
+  v.setInt16(15, a16(-Math.sign(e.deltaY) * Math.min(4, Math.abs(e.deltaY) / 50)));
+  v.setInt32(17, 0);
+  enviarCel(b);
+}, {passive: false});
+
+// Teclas de la PC → códigos de Android.
+const TECLAS_ANDROID = {Enter: 66, NumpadEnter: 66, Backspace: 67, Delete: 112, Tab: 61, Escape: 111, Space: 62,
+  ArrowUp: 19, ArrowDown: 20, ArrowLeft: 21, ArrowRight: 22, Home: 122, End: 123, PageUp: 92, PageDown: 93,
+  ShiftLeft: 59, ShiftRight: 60, ControlLeft: 113, ControlRight: 114, AltLeft: 57, AltRight: 58,
+  Comma: 55, Period: 56, Minus: 69, Equal: 70, BracketLeft: 71, BracketRight: 72, Backslash: 73, Semicolon: 74, Quote: 75, Slash: 76, Backquote: 68};
+for(let i = 0; i < 26; i++) TECLAS_ANDROID["Key" + String.fromCharCode(65 + i)] = 29 + i;
+for(let i = 0; i < 10; i++){ TECLAS_ANDROID["Digit" + i] = 7 + i; TECLAS_ANDROID["Numpad" + i] = 144 + i; }
+for(let i = 1; i <= 12; i++) TECLAS_ANDROID["F" + i] = 130 + i;
+const metaCel = e => (e.shiftKey ? 0x41 : 0) | (e.ctrlKey ? 0x3000 : 0) | (e.altKey ? 0x12 : 0);
+const celVisorAbierto = () => !$("celVisor").classList.contains("oculto");
+document.addEventListener("keydown", e => {
+  if(!celVisorAbierto() || e.target.tagName === "SELECT") return;
+  if(e.key === "F11"){ e.preventDefault(); e.stopPropagation(); enPantallaCompleta ? salirPantallaCompleta() : entrarPantallaCompleta(); return; }
+  e.preventDefault(); e.stopPropagation();
+  // Letras y símbolos sueltos: como texto (respeta tildes, ñ, mayúsculas).
+  if(e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey){ textoCel(e.key); return; }
+  const c = TECLAS_ANDROID[e.code];
+  if(c !== undefined) teclaCel(c, true, metaCel(e));
+}, true);
+document.addEventListener("keyup", e => {
+  if(!celVisorAbierto() || e.target.tagName === "SELECT") return;
+  e.preventDefault(); e.stopPropagation();
+  if(e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) return;
+  const c = TECLAS_ANDROID[e.code];
+  if(c !== undefined) teclaCel(c, false, metaCel(e));
+}, true);
+
+// ---------- Barra del visor ----------
+$("celBarra").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const k = b.dataset.k;
+  if(k === "atras"){ atrasCel(true); atrasCel(false); }
+  else if(k === "inicio") pulsarCel(3);
+  else if(k === "recientes") pulsarCel(187);
+  else if(k === "volmas") pulsarCel(24);
+  else if(k === "volmenos") pulsarCel(25);
+  else if(k === "power") pulsarCel(26);
+});
+$("celPantalla").onclick = () => {
+  celPantallaOff = !celPantallaOff;
+  enviarCel(new Uint8Array([10, celPantallaOff ? 0 : 1]));
+  $("celPantalla").classList.toggle("on", celPantallaOff);
+  toast(celPantallaOff ? "Pantalla del celular apagada (sigue funcionando y ahorra batería)" : "Pantalla del celular encendida");
+};
+$("celSonido").onclick = () => { celMudo = !celMudo; $("celSonido").textContent = celMudo ? "🔇" : "🔈"; };
+$("celCompleta").onclick = () => enPantallaCompleta ? salirPantallaCompleta() : entrarPantallaCompleta();
+$("celCerrar").onclick = cerrarCel;
+$("celCalidad").onchange = $("celFps").onchange = () => {
+  try{ localStorage.setItem("celCalidad", $("celCalidad").value); localStorage.setItem("celFps", $("celFps").value); }catch(e){}
+  if(celWs) conectarCel();
+};
+try{
+  if(localStorage.getItem("celCalidad")) $("celCalidad").value = localStorage.getItem("celCalidad");
+  if(localStorage.getItem("celFps")) $("celFps").value = localStorage.getItem("celFps");
+}catch(e){}
+if(celOn) celRefrescar();
 
 // ---------------- Arranque ----------------
 (async () => {
