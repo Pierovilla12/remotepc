@@ -474,6 +474,9 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
   #celBarra button.on{background:#4c8dff;border-color:#4c8dff}
   #celZona{flex:1;min-height:0;position:relative;display:grid;place-items:center;overflow:hidden}
   #celCanvas{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;touch-action:none;background:#000}
+  #celAviso{position:absolute;left:50%;top:12px;transform:translateX(-50%);max-width:min(560px,calc(100% - 24px));display:flex;gap:10px;align-items:flex-start;
+    background:rgba(231,169,59,.14);border:1px solid rgba(231,169,59,.5);color:#f6d58e;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.45;backdrop-filter:blur(6px);z-index:2}
+  #celAviso button{background:none;border:0;color:inherit;font-size:15px;cursor:pointer}
   #celMsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--texto);background:rgba(5,7,10,.75);font-size:14px;padding:20px}
 </style>
 </head>
@@ -739,7 +742,8 @@ details.qr-local summary{font-size:12.5px;color:var(--suave);cursor:pointer}
     <button id="celPantalla" title="Apagar la pantalla del celular: sigue funcionando y ahorra batería">🌙</button>
     <button id="celSonido" title="Sonido">🔈</button><button id="celCompleta" title="Pantalla completa (F11)">⛶</button><button id="celCerrar" title="Cerrar">✕</button>
   </div>
-  <div id="celZona"><canvas id="celCanvas" width="360" height="640"></canvas><div id="celMsg" class="oculto"></div></div>
+  <div id="celZona"><canvas id="celCanvas" width="360" height="640"></canvas><div id="celMsg" class="oculto"></div>
+    <div id="celAviso" class="oculto"><span></span><button title="Cerrar">✕</button></div></div>
 </div>
 <div class="fondo-modal oculto" id="formPC">
   <div class="modal">
@@ -3632,7 +3636,7 @@ if(esAndroid){
 const celOn = esApp && typeof TOKEN !== "undefined" && !!TOKEN;
 let celEst = null, celSerie = "", celWs = null, celDec = null, celCfg = null, celClave = true;
 let celAncho = 0, celAlto = 0, celAud = null, celAC = null, celProx = 0, celMudo = false, celPantallaOff = false;
-let celCuadros = 0, celBytes = 0, celNombre = "";
+let celCuadros = 0, celBytes = 0, celNombre = "", celLlegada = new Map(), celDecMs = 0, celDecN = 0, celSaltos = 0, celUltReset = 0;
 const celCanvas = $("celCanvas"), celCtx = celCanvas.getContext("2d", {alpha: false, desynchronized: true});
 
 async function celRefrescar(){
@@ -3812,6 +3816,7 @@ function mensajeCel(b){
     const info = JSON.parse(new TextDecoder().decode(b.subarray(1)));
     if(info.nombre){ celNombre = info.nombre; $("celNombre").textContent = info.nombre; }
     if(info.motivoSonido) toast(info.motivoSonido);
+    if(info.aviso){ const a = $("celAviso"); a.querySelector("span").textContent = info.aviso; a.classList.remove("oculto"); }
   } else if(tipo === 1){
     const dv = new DataView(b.buffer, b.byteOffset + 1);
     celAncho = dv.getUint32(0); celAlto = dv.getUint32(4);
@@ -3852,7 +3857,15 @@ function videoCel(flags, pts, datos){
   }
   if(!celDec || celDec.state !== "configured") return;
   const clave = !!(flags & 2);
+  // Si la decodificación se atrasa (cola de cuadros), no se muestran cuadros
+  // viejos: se salta al próximo cuadro clave y se pide uno al celular al toque.
+  if(!clave && celDec.decodeQueueSize > 3){
+    celClave = true; celSaltos++;
+    if(performance.now() - celUltReset > 1000){ celUltReset = performance.now(); enviarCel(new Uint8Array([17])); }
+  }
   if(celClave && !clave) return;
+  celLlegada.set(pts, performance.now());
+  if(celLlegada.size > 120) celLlegada.delete(celLlegada.keys().next().value);
   let d = datos;
   // scrcpy 5.1 ya trae la configuración (SPS) en cada cuadro clave; si no, se agrega.
   const traeSps = datos.length > 5 && datos[0] === 0 && datos[1] === 0 && ((datos[2] === 1 && (datos[3] & 0x1F) === 7) || (datos[2] === 0 && datos[3] === 1 && (datos[4] & 0x1F) === 7));
@@ -3867,6 +3880,8 @@ function pintarCuadroCel(f){
     if(!celAncho){ celAncho = f.displayWidth; celAlto = f.displayHeight; }
   }
   celCtx.drawImage(f, 0, 0);
+  const t = celLlegada.get(f.timestamp);
+  if(t !== undefined){ celDecMs += performance.now() - t; celDecN++; celLlegada.delete(f.timestamp); }
   f.close();
   celCuadros++;
   if(!$("celMsg").classList.contains("oculto") && !$("celMsg").dataset.error) celMsg("");
@@ -3902,8 +3917,9 @@ function sonarCel(a){
 
 setInterval(() => {
   if(!celWs) return;
-  $("celStats").textContent = `${celCuadros} FPS · ${(celBytes * 8 / 1e6).toFixed(1)} Mbps` + (celAncho ? ` · ${celAncho}×${celAlto}` : "");
-  celCuadros = 0; celBytes = 0;
+  $("celStats").textContent = `${celCuadros} FPS · ${(celBytes * 8 / 1e6).toFixed(1)} Mbps` + (celAncho ? ` · ${celAncho}×${celAlto}` : "") +
+    (celDecN ? ` · decodifica en ${Math.round(celDecMs / celDecN)} ms` : "") + (celSaltos ? ` · ${celSaltos} saltos para no atrasarse` : "");
+  celCuadros = 0; celBytes = 0; celDecMs = 0; celDecN = 0; celSaltos = 0;
 }, 1000);
 
 // ---------- Mouse, toques y teclas → celular ----------
@@ -3943,7 +3959,9 @@ celCanvas.addEventListener("pointerdown", e => {
   const [x, y] = posCel(e);
   toqueCel(0, e.pointerType === "mouse" ? DEDO_MOUSE : e.pointerId + 1, x, y);
 });
-celCanvas.addEventListener("pointermove", e => {
+// "pointerrawupdate" llega apenas se mueve el mouse (sin esperar al siguiente dibujo).
+const evMovCel = "onpointerrawupdate" in window ? "pointerrawupdate" : "pointermove";
+celCanvas.addEventListener(evMovCel, e => {
   if(!celAncho || !e.buttons || (e.pointerType === "mouse" && !(e.buttons & 1))) return;
   const [x, y] = posCel(e);
   toqueCel(2, e.pointerType === "mouse" ? DEDO_MOUSE : e.pointerId + 1, x, y);
@@ -4017,6 +4035,7 @@ $("celPantalla").onclick = () => {
 $("celSonido").onclick = () => { celMudo = !celMudo; $("celSonido").textContent = celMudo ? "🔇" : "🔈"; };
 $("celCompleta").onclick = () => enPantallaCompleta ? salirPantallaCompleta() : entrarPantallaCompleta();
 $("celCerrar").onclick = cerrarCel;
+$("celAviso").querySelector("button").onclick = () => $("celAviso").classList.add("oculto");
 $("celCalidad").onchange = $("celFps").onchange = () => {
   try{ localStorage.setItem("celCalidad", $("celCalidad").value); localStorage.setItem("celFps", $("celFps").value); }catch(e){}
   if(celWs) conectarCel();
